@@ -1,0 +1,166 @@
+/* ==========================================================================
+   YT Focus — Scoped Distraction-Free & macOS Glass Styles
+   All rules are strictly scoped to html.ytf-* classes toggled by content.js.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hide Shorts (html.ytf-hide-shorts)
+   -------------------------------------------------------------------------- */
+html.ytf-hide-shorts ytd-reel-shelf-renderer,
+html.ytf-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.ytf-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.ytf-hide-shorts ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html.ytf-hide-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.ytf-hide-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
+html.ytf-hide-shorts ytm-shorts-lockup-view-model,
+html.ytf-hide-shorts ytm-shorts-lockup-view-model-v2,
+html.ytf-hide-shorts ytd-reel-item-renderer,
+html.ytf-hide-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.ytf-hide-shorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.ytf-hide-shorts ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.ytf-hide-shorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html.ytf-hide-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.ytf-hide-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.ytf-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.ytf-hide-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.ytf-hide-shorts yt-tab-shape[tab-title="Shorts"],
+html.ytf-hide-shorts [data-ytf-shorts="true"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hide Home Feed (html.ytf-hide-home)
+   Keeps masthead/search, sidebar, subscriptions, and watch pages intact.
+   -------------------------------------------------------------------------- */
+html.ytf-hide-home ytd-browse[page-subtype="home"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Hide Recommendations & Comments (html.ytf-hide-recs-comments)
+   -------------------------------------------------------------------------- */
+html.ytf-hide-recs-comments ytd-watch-flexy #related,
+html.ytf-hide-recs-comments ytd-watch-next-secondary-results-renderer,
+html.ytf-hide-recs-comments .ytp-ce-element,
+html.ytf-hide-recs-comments .html5-endscreen,
+html.ytf-hide-recs-comments .ytp-endscreen-content,
+html.ytf-hide-recs-comments .ytp-autonav-endscreen-upnext-container,
+html.ytf-hide-recs-comments .ytp-pause-overlay,
+html.ytf-hide-recs-comments .ytp-suggestion-set,
+html.ytf-hide-recs-comments .ytp-fullscreen-grid,
+html.ytf-hide-recs-comments ytd-comments#comments,
+html.ytf-hide-recs-comments #comments,
+html.ytf-hide-recs-comments ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
+  display: none !important;
+}
+
+/* Collapse empty right sidebar unless a playlist panel or live chat is open. */
+html.ytf-hide-recs-comments ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]), ytd-live-chat-frame:not([hidden]))) {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. macOS Glass Theme (html.ytf-glass-theme)
+   Preserves YouTube's native text contrast in both Light and Dark themes.
+   -------------------------------------------------------------------------- */
+html.ytf-glass-theme {
+  --ytf-glass-bg: rgba(255, 255, 255, 0.74);
+  --ytf-glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --ytf-glass-bg-subtle: rgba(242, 242, 247, 0.68);
+  --ytf-glass-border: rgba(0, 0, 0, 0.08);
+  --ytf-glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  --ytf-glass-blur: blur(20px) saturate(180%);
+}
+
+html[dark].ytf-glass-theme {
+  --ytf-glass-bg: rgba(28, 28, 30, 0.74);
+  --ytf-glass-bg-elevated: rgba(38, 38, 42, 0.84);
+  --ytf-glass-bg-subtle: rgba(44, 44, 46, 0.62);
+  --ytf-glass-border: rgba(255, 255, 255, 0.12);
+  --ytf-glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+  --ytf-glass-blur: blur(20px) saturate(180%);
+}
+
+/* Top masthead */
+html.ytf-glass-theme ytd-masthead,
+html.ytf-glass-theme #background.ytd-masthead {
+  background: var(--ytf-glass-bg) !important;
+  -webkit-backdrop-filter: var(--ytf-glass-blur) !important;
+  backdrop-filter: var(--ytf-glass-blur) !important;
+  border-bottom: 1px solid var(--ytf-glass-border) !important;
+  box-shadow: none !important;
+}
+
+html.ytf-glass-theme #container.ytd-masthead {
+  background: transparent !important;
+}
+
+/* Search input pill */
+html.ytf-glass-theme #search-form #container.ytd-searchbox,
+html.ytf-glass-theme .ytSearchboxComponentInputBox {
+  background: var(--ytf-glass-bg-subtle) !important;
+  border: 1px solid var(--ytf-glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+/* Left sidebar & mini guide */
+html.ytf-glass-theme #guide-content.ytd-app,
+html.ytf-glass-theme tp-yt-app-drawer #contentContainer,
+html.ytf-glass-theme ytd-mini-guide-renderer {
+  background: var(--ytf-glass-bg) !important;
+  -webkit-backdrop-filter: var(--ytf-glass-blur) !important;
+  backdrop-filter: var(--ytf-glass-blur) !important;
+  border-right: 1px solid var(--ytf-glass-border) !important;
+}
+
+html.ytf-glass-theme ytd-guide-entry-renderer {
+  border-radius: 12px !important;
+}
+
+/* Filter chips bar */
+html.ytf-glass-theme ytd-feed-filter-chip-bar-renderer #chips-wrapper {
+  background: var(--ytf-glass-bg) !important;
+  -webkit-backdrop-filter: var(--ytf-glass-blur) !important;
+  backdrop-filter: var(--ytf-glass-blur) !important;
+  border-bottom: 1px solid var(--ytf-glass-border) !important;
+}
+
+/* Video metadata/description card, playlist panel, live chat */
+html.ytf-glass-theme ytd-watch-metadata #description,
+html.ytf-glass-theme #bottom-row #description.ytd-watch-metadata,
+html.ytf-glass-theme ytd-playlist-panel-renderer #container,
+html.ytf-glass-theme ytd-live-chat-frame {
+  background: var(--ytf-glass-bg-subtle) !important;
+  -webkit-backdrop-filter: var(--ytf-glass-blur) !important;
+  backdrop-filter: var(--ytf-glass-blur) !important;
+  border: 1px solid var(--ytf-glass-border) !important;
+  border-radius: 14px !important;
+}
+
+/* Dropdowns, menus, dialogs & search suggestions */
+html.ytf-glass-theme ytd-multi-page-menu-renderer,
+html.ytf-glass-theme tp-yt-paper-dialog,
+html.ytf-glass-theme ytd-popup-container tp-yt-iron-dropdown,
+html.ytf-glass-theme ytd-menu-popup-renderer,
+html.ytf-glass-theme .ytSearchboxComponentSuggestionsContainer {
+  background: var(--ytf-glass-bg-elevated) !important;
+  -webkit-backdrop-filter: var(--ytf-glass-blur) !important;
+  backdrop-filter: var(--ytf-glass-blur) !important;
+  border: 1px solid var(--ytf-glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ytf-glass-shadow) !important;
+}
+
+/* Rounded thumbnails & non-fullscreen video player (never clip fullscreen) */
+html.ytf-glass-theme ytd-thumbnail,
+html.ytf-glass-theme yt-thumbnail-view-model {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+html.ytf-glass-theme ytd-watch-flexy:not([fullscreen]) #player-container-inner,
+html.ytf-glass-theme ytd-watch-flexy:not([fullscreen]) #movie_player:not(.ytp-fullscreen) {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}

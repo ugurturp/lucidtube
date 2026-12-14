@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT Focus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="YT Focus icon" width="24" height="24">
+        <span class="brand-title">YT Focus</span>
+      </div>
+      <span class="status-pill" id="statusCount">4 of 4 active</span>
+    </header>
+
+    <section class="glass-card" role="list" aria-label="YouTube focus controls">
+      <label class="toggle-row" role="listitem" for="toggleHideShorts">
+        <span class="toggle-copy">
+          <span class="toggle-title">Hide Shorts</span>
+          <span class="toggle-subtitle">Shelves, sidebar tab &amp; feed cards</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleHideShorts" data-setting="hideShorts" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" role="listitem" for="toggleHideHomeFeed">
+        <span class="toggle-copy">
+          <span class="toggle-title">Hide Home Feed</span>
+          <span class="toggle-subtitle">Algorithmic home page grid</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleHideHomeFeed" data-setting="hideHomeFeed" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" role="listitem" for="toggleHideRecsComments">
+        <span class="toggle-copy">
+          <span class="toggle-title">Hide Recs &amp; Comments</span>
+          <span class="toggle-subtitle">Sidebar, end-screens &amp; comments</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleHideRecsComments" data-setting="hideRecsComments" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" role="listitem" for="toggleMacosGlass">
+        <span class="toggle-copy">
+          <span class="toggle-title">macOS Glass Theme</span>
+          <span class="toggle-subtitle">Frosted glass chrome &amp; cards</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleMacosGlass" data-setting="macosGlass" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
