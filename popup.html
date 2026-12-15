@@ -13,7 +13,7 @@
         <img class="brand-icon" src="icons/icon48.png" alt="YT Focus icon" width="24" height="24">
         <span class="brand-title">YT Focus</span>
       </div>
-      <span class="status-pill" id="statusCount">4 of 4 active</span>
+      <span class="status-pill" id="statusCount">5 of 5 active</span>
     </header>
 
     <section class="glass-card" role="list" aria-label="YouTube focus controls">
@@ -42,10 +42,21 @@
       <label class="toggle-row" role="listitem" for="toggleHideRecsComments">
         <span class="toggle-copy">
           <span class="toggle-title">Hide Recs &amp; Comments</span>
-          <span class="toggle-subtitle">Sidebar, end-screens &amp; comments</span>
+          <span class="toggle-subtitle">Right sidebar &amp; comments</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideRecsComments" data-setting="hideRecsComments" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" role="listitem" for="toggleHideInVideoRecs">
+        <span class="toggle-copy">
+          <span class="toggle-title">Hide In-Video Suggestions</span>
+          <span class="toggle-subtitle">Cards, end-screens &amp; pause overlays</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleHideInVideoRecs" data-setting="hideInVideoRecs" checked>
           <span class="switch-track" aria-hidden="true"></span>
         </span>
       </label>

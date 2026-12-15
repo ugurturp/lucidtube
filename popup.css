@@ -1,33 +1,64 @@
 :root {
-  --bg-backdrop: linear-gradient(160deg, #f3f4f8 0%, #e7eaf2 100%);
-  --card-bg: rgba(255, 255, 255, 0.78);
-  --card-border: rgba(0, 0, 0, 0.08);
-  --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --row-hover: rgba(0, 0, 0, 0.035);
-  --row-divider: rgba(0, 0, 0, 0.07);
-  --text-primary: #1c1c1e;
-  --text-secondary: #636366;
-  --pill-bg: rgba(0, 0, 0, 0.06);
-  --switch-off: rgba(120, 120, 128, 0.28);
-  --switch-on: #34c759;
-  --focus-ring: rgba(10, 132, 255, 0.55);
+  --ytf-ease: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-backdrop: radial-gradient(circle at 20% 15%, #2a3447 0%, #161b24 55%, #0e1117 100%);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.28);
+  --card-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  --row-bg: rgba(255, 255, 255, 0.06);
+  --row-border: rgba(255, 255, 255, 0.2);
+  --row-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+  --row-hover: rgba(255, 255, 255, 0.13);
+  --row-hover-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 4px 14px rgba(0, 0, 0, 0.26);
+  --text-primary: #f5f5f7;
+  --text-secondary: #b0b6c2;
+  --pill-bg: rgba(255, 255, 255, 0.1);
+  --pill-border: rgba(255, 255, 255, 0.28);
+  --switch-off: rgba(255, 255, 255, 0.14);
+  --switch-off-border: rgba(255, 255, 255, 0.24);
+  --switch-on: #30d158;
+  --switch-on-glow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.16),
+    0 0 12px rgba(48, 209, 88, 0.42);
+  --focus-ring: rgba(10, 132, 255, 0.72);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-backdrop: linear-gradient(160deg, #1c1c1e 0%, #141416 100%);
-    --card-bg: rgba(40, 40, 44, 0.78);
-    --card-border: rgba(255, 255, 255, 0.12);
-    --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --row-hover: rgba(255, 255, 255, 0.05);
-    --row-divider: rgba(255, 255, 255, 0.09);
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1a6;
-    --pill-bg: rgba(255, 255, 255, 0.1);
-    --switch-off: rgba(120, 120, 128, 0.4);
-    --switch-on: #30d158;
-    --focus-ring: rgba(10, 132, 255, 0.7);
-  }
+body.light-mode {
+  --bg-backdrop: linear-gradient(135deg, #dce4f0 0%, #e9eef5 50%, #d5dfec 100%);
+  --card-bg: rgba(245, 248, 255, 0.78);
+  --card-border: rgba(255, 255, 255, 0.88);
+  --card-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.45),
+    0 8px 24px rgba(15, 23, 42, 0.12);
+  --row-bg: rgba(255, 255, 255, 0.58);
+  --row-border: rgba(255, 255, 255, 0.85);
+  --row-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+  --row-hover: rgba(255, 255, 255, 0.82);
+  --row-hover-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 4px 12px rgba(15, 23, 42, 0.1);
+  --text-primary: #141821;
+  --text-secondary: #4e5668;
+  --pill-bg: rgba(245, 248, 255, 0.78);
+  --pill-border: rgba(255, 255, 255, 0.88);
+  --switch-off: rgba(120, 120, 128, 0.26);
+  --switch-off-border: rgba(255, 255, 255, 0.7);
+  --switch-on: #34c759;
+  --switch-on-glow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+    0 0 12px rgba(52, 199, 89, 0.38);
+  --focus-ring: rgba(10, 132, 255, 0.55);
 }
 
 * {
@@ -42,6 +73,7 @@ body {
   background: var(--bg-backdrop);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  transition: background var(--ytf-ease), color var(--ytf-ease);
 }
 
 .popup-shell {
@@ -67,8 +99,9 @@ body {
 .brand-icon {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: 7px;
   display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .brand-title {
@@ -82,18 +115,33 @@ body {
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--pill-bg);
-  padding: 3px 8px;
+  border: 1px solid var(--pill-border);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  padding: 3px 9px;
   border-radius: 999px;
+  transition:
+    background-color var(--ytf-ease),
+    border-color var(--ytf-ease),
+    color var(--ytf-ease),
+    box-shadow var(--ytf-ease);
 }
 
 .glass-card {
   background: var(--card-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 20px;
   box-shadow: var(--card-shadow);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   overflow: hidden;
+  transition:
+    background-color var(--ytf-ease),
+    border-color var(--ytf-ease),
+    box-shadow var(--ytf-ease);
 }
 
 .toggle-row {
@@ -101,17 +149,27 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 13px;
+  padding: 9px 12px 9px 16px;
+  border-radius: 999px;
+  background: var(--row-bg);
+  border: 1px solid var(--row-border);
+  box-shadow: var(--row-shadow);
   cursor: pointer;
-  transition: background-color 140ms ease;
-}
-
-.toggle-row + .toggle-row {
-  border-top: 1px solid var(--row-divider);
+  transition:
+    background-color var(--ytf-ease),
+    border-color var(--ytf-ease),
+    box-shadow var(--ytf-ease),
+    transform var(--ytf-ease);
 }
 
 .toggle-row:hover {
   background: var(--row-hover);
+  box-shadow: var(--row-hover-shadow);
+  transform: translateY(-1px);
+}
+
+.toggle-row:active {
+  transform: translateY(0);
 }
 
 .toggle-copy {
@@ -156,25 +214,38 @@ body {
   height: 22px;
   border-radius: 999px;
   background: var(--switch-off);
+  border: 1px solid var(--switch-off-border);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.14);
   position: relative;
-  transition: background-color 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color var(--ytf-ease),
+    border-color var(--ytf-ease),
+    box-shadow var(--ytf-ease);
 }
 
 .switch-track::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 1px;
+  left: 1px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.26);
-  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.18);
+  transition:
+    transform var(--ytf-ease),
+    box-shadow var(--ytf-ease);
+}
+
+.toggle-row:hover .switch-track::after {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32), 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
 .switch input:checked + .switch-track {
   background: var(--switch-on);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: var(--switch-on-glow);
 }
 
 .switch input:checked + .switch-track::after {
@@ -184,4 +255,19 @@ body {
 .switch input:focus-visible + .switch-track {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .status-pill,
+  .glass-card,
+  .toggle-row,
+  .switch-track,
+  .switch-track::after {
+    transition: none !important;
+  }
+
+  .toggle-row:hover {
+    transform: none;
+  }
 }

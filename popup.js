@@ -5,74 +5,90 @@
     hideShorts: true,
     hideHomeFeed: true,
     hideRecsComments: true,
+    hideInVideoRecs: true,
     macosGlass: true,
   };
+
+  function applyPopupTheme(ytTheme) {
+    let isLight;
+    if (ytTheme === "light") {
+      isLight = true;
+    } else if (ytTheme === "dark") {
+      isLight = false;
+    } else {
+      isLight = Boolean(
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+      );
+    }
+    document.body.classList.toggle("light-mode", isLight);
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     const checkboxes = Array.from(document.querySelectorAll("input[data-setting]"));
     const statusCountEl = document.getElementById("statusCount");
 
-    function updateStatusCount(settings) {
+    applyPopupTheme(null);
+
+    function updateStatusCount() {
       if (!statusCountEl) return;
-      const total = checkboxes.length;
-      const active = checkboxes.reduce((count, input) => {
-        const key = input.dataset.setting;
-        return count + (settings[key] ? 1 : 0);
-      }, 0);
-      statusCountEl.textContent = `${active} of ${total} active`;
+      let active = 0;
+      for (let i = 0; i < checkboxes.length; i += 1) {
+        if (checkboxes[i].checked) active += 1;
+      }
+      statusCountEl.textContent = `${active} of ${checkboxes.length} active`;
     }
 
     function render(settings) {
-      checkboxes.forEach((input) => {
-        const key = input.dataset.setting;
-        input.checked = Boolean(settings[key]);
-      });
-      updateStatusCount(settings);
+      for (let i = 0; i < checkboxes.length; i += 1) {
+        const input = checkboxes[i];
+        const nextChecked = Boolean(settings[input.dataset.setting]);
+        if (input.checked !== nextChecked) {
+          input.checked = nextChecked;
+        }
+      }
+      updateStatusCount();
     }
 
-    function readCurrentFromDom() {
-      const snapshot = { ...DEFAULTS };
-      checkboxes.forEach((input) => {
-        snapshot[input.dataset.setting] = input.checked;
-      });
-      return snapshot;
-    }
-
-    // Load saved settings from chrome.storage.local
-    chrome.storage.local.get(DEFAULTS, (stored) => {
+    chrome.storage.local.get({ ...DEFAULTS, ytTheme: null }, (stored) => {
       if (chrome.runtime && chrome.runtime.lastError) {
         render(DEFAULTS);
         return;
       }
+      applyPopupTheme(stored.ytTheme);
       render({ ...DEFAULTS, ...stored });
     });
 
-    // Persist toggle changes immediately
-    checkboxes.forEach((input) => {
+    for (let i = 0; i < checkboxes.length; i += 1) {
+      const input = checkboxes[i];
       input.addEventListener("change", () => {
-        const key = input.dataset.setting;
-        chrome.storage.local.set({ [key]: input.checked });
-        updateStatusCount(readCurrentFromDom());
+        chrome.storage.local.set({ [input.dataset.setting]: input.checked });
+        updateStatusCount();
       });
-    });
+    }
 
-    // Keep popup UI synced if storage changes externally
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== "local") return;
-      const updated = readCurrentFromDom();
-      let hasRelevantChange = false;
 
-      checkboxes.forEach((input) => {
+      if (Object.prototype.hasOwnProperty.call(changes, "ytTheme")) {
+        applyPopupTheme(changes.ytTheme.newValue);
+      }
+
+      let hasDomDiff = false;
+      for (let i = 0; i < checkboxes.length; i += 1) {
+        const input = checkboxes[i];
         const key = input.dataset.setting;
         if (Object.prototype.hasOwnProperty.call(changes, key)) {
-          const nextVal = changes[key].newValue;
-          updated[key] = nextVal === undefined ? DEFAULTS[key] : Boolean(nextVal);
-          hasRelevantChange = true;
+          const raw = changes[key].newValue;
+          const nextChecked = raw === undefined ? DEFAULTS[key] : Boolean(raw);
+          if (input.checked !== nextChecked) {
+            input.checked = nextChecked;
+            hasDomDiff = true;
+          }
         }
-      });
+      }
 
-      if (hasRelevantChange) {
-        render(updated);
+      if (hasDomDiff) {
+        updateStatusCount();
       }
     });
   });
