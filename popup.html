@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YT Focus</title>
+  <title>LucidTube</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <main class="popup-shell">
     <header class="popup-header">
       <div class="brand">
-        <img class="brand-icon" src="icons/icon48.png" alt="YT Focus icon" width="24" height="24">
-        <span class="brand-title">YT Focus</span>
+        <img class="brand-icon" src="icons/icon48.png" alt="LucidTube icon" width="24" height="24">
+        <span class="brand-title">LucidTube</span>
       </div>
-      <span class="status-pill" id="statusCount">5 of 5 active</span>
+      <div class="header-controls">
+        <span class="status-pill" id="statusCount">5 of 5 active</span>
+        <label class="switch switch--compact" title="Enable or pause LucidTube">
+          <input type="checkbox" role="switch" id="toggleMasterEnabled" aria-label="Enable LucidTube" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
     </header>
 
-    <section class="glass-card" role="list" aria-label="YouTube focus controls">
+    <section class="glass-card" id="controlsCard" role="list" aria-label="YouTube focus controls">
       <label class="toggle-row" role="listitem" for="toggleHideShorts">
         <span class="toggle-copy">
           <span class="toggle-title">Hide Shorts</span>
@@ -71,6 +77,21 @@
           <span class="switch-track" aria-hidden="true"></span>
         </span>
       </label>
+
+      <div class="tint-row" role="listitem" aria-label="Glass Tint">
+        <div class="tint-header">
+          <span class="toggle-title">Glass Tint</span>
+          <span class="toggle-subtitle" id="tintLabel">Midnight</span>
+        </div>
+        <div class="tint-swatches" role="radiogroup" aria-label="Liquid Glass background tint">
+          <button type="button" class="tint-swatch is-active" role="radio" aria-checked="true" data-theme="midnight" title="Midnight" aria-label="Midnight"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="obsidian" title="Obsidian (OLED)" aria-label="Obsidian"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="graphite" title="Graphite" aria-label="Graphite"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="emerald" title="Emerald" aria-label="Emerald"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="ruby" title="Ruby" aria-label="Ruby"></button>
+        </div>
+        <span class="tint-note">Dark Liquid Glass presets — works in Light &amp; Dark YouTube modes</span>
+      </div>
     </section>
   </main>
 

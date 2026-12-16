@@ -32,9 +32,9 @@ html.ytf-hide-shorts [data-ytf-shorts="true"] {
 /* --------------------------------------------------------------------------
    2. Hide Home Feed (html.ytf-hide-home)
    Strictly scoped to Home feed children so Subscriptions, Channels, Search,
-   and #ytf-home-hub render cleanly.
+   and #lf-focus-dashboard render cleanly.
    -------------------------------------------------------------------------- */
-html.ytf-hide-home ytd-browse[page-subtype="home"] > :not(#ytf-home-hub),
+html.ytf-hide-home ytd-browse[page-subtype="home"] > :not(#lf-focus-dashboard),
 html.ytf-hide-home ytd-browse[page-subtype="home"] #header,
 html.ytf-hide-home ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
 html.ytf-hide-home ytd-browse[page-subtype="home"] #chips-wrapper,
@@ -153,6 +153,9 @@ ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
   ytd-menu-service-item-renderer,
   ytd-menu-navigation-item-renderer,
   yt-list-item-view-model,
+  ytd-grid-video-renderer,
+  yt-lockup-view-model,
+  ytd-playlist-panel-video-renderer,
   .ytp-left-controls .ytp-play-button,
   .ytp-time-display,
   .ytp-chapter-container,
@@ -160,6 +163,7 @@ ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
   .ytp-right-controls .ytp-button,
   .ytf-hub-tile,
   .ytf-hub-control-row,
+  .ytf-hub-tint-swatch,
   .ytf-hub-switch-track,
   .ytf-hub-switch-track::after,
   ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
@@ -168,91 +172,176 @@ ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
 }
 
 /* --------------------------------------------------------------------------
-   6. Apple Liquid Glass Theme (html.ytf-glass-theme)
-   Preserves YouTube's native text contrast and leaves player video untouched.
+   6. Apple Liquid Glass Theme & 5-Preset Dark Tints (html.ytf-glass-theme)
+   Preserves YouTube's native Light Mode colors and leaves player video untouched.
    backdrop-filter is strictly limited to top-level floating surfaces (10px).
    -------------------------------------------------------------------------- */
-html:not([dark]).ytf-glass-theme {
-  --ytf-canvas-bg: linear-gradient(135deg, #dce4f0 0%, #e9eef5 50%, #d5dfec 100%);
-  --ytf-masthead-bg: rgba(255, 255, 255, 0.72);
-  --ytf-chrome-bg: rgba(233, 238, 245, 0.68);
-  --ytf-surface-blur: blur(10px) saturate(140%);
-  --ytf-balloon-bg: rgba(255, 255, 255, 0.42);
-  --ytf-balloon-hover-bg: rgba(255, 255, 255, 0.62);
-  --ytf-balloon-border: rgba(255, 255, 255, 0.75);
-  --ytf-balloon-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 16px rgba(15, 23, 42, 0.10);
-  --ytf-balloon-hover-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.96), 0 8px 22px rgba(15, 23, 42, 0.14);
-  --ytf-card-bg: rgba(255, 255, 255, 0.42);
-  --ytf-search-divider: rgba(15, 23, 42, 0.12);
-  --ytf-overlay-bg: rgba(255, 255, 255, 0.88);
-  --ytf-hub-card-bg: rgba(255, 255, 255, 0.52);
-  --ytf-hub-border: rgba(255, 255, 255, 0.78);
-  --ytf-hub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 8px 24px rgba(15, 23, 42, 0.10);
-  --ytf-tile-bg: rgba(255, 255, 255, 0.62);
-  --ytf-tile-hover-bg: rgba(255, 255, 255, 0.80);
-  --ytf-tile-specular-top: rgba(255, 255, 255, 0.95);
-  --ytf-sub-bg: rgba(255, 255, 255, 0.72);
-  --ytf-sub-hover-bg: rgba(255, 255, 255, 0.86);
-  --ytf-sub-border: rgba(15, 23, 42, 0.18);
-  --ytf-sub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.22);
-  --ytf-sub-color: #0f172a;
-  --ytf-sub-tonal-bg: rgba(15, 23, 42, 0.08);
-  --ytf-action-bg: rgba(255, 255, 255, 0.52);
-  --ytf-action-border: rgba(255, 255, 255, 0.78);
-  --ytf-action-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(15, 23, 42, 0.10);
-  --ytf-like-divider: rgba(15, 23, 42, 0.14);
-  --ytf-expand-bg: rgba(255, 255, 255, 0.52);
-  --ytf-expand-border: rgba(255, 255, 255, 0.78);
+:root,
+html,
+html[data-lf-theme="midnight"] {
+  --lf-page-bg: radial-gradient(circle at 18% 12%, #132544 0%, #080f1e 55%, #050912 100%);
+  --lf-glass-bg: rgba(15, 25, 45, 0.65);
+  --lf-glass-hover: rgba(26, 43, 76, 0.78);
+  --lf-border: rgba(148, 185, 255, 0.22);
+  --lf-glass-border: var(--lf-border);
+  --lf-text-primary: #f5f7fa;
+  --lf-text-secondary: #a8b3c7;
+  --lf-player-bg: rgba(15, 25, 45, 0.74);
+  --lf-player-hover: rgba(26, 43, 76, 0.84);
+  --lf-player-border: rgba(148, 185, 255, 0.26);
 }
 
-html[dark].ytf-glass-theme {
-  --ytf-canvas-bg: radial-gradient(circle at 20% 15%, #202838 0%, #12161f 55%, #0b0e14 100%);
-  --ytf-masthead-bg: rgba(16, 20, 28, 0.62);
-  --ytf-chrome-bg: rgba(18, 22, 31, 0.48);
+html[data-lf-theme="obsidian"] {
+  --lf-page-bg: #000000;
+  --lf-glass-bg: rgba(18, 18, 20, 0.72);
+  --lf-glass-hover: rgba(34, 34, 38, 0.84);
+  --lf-border: rgba(255, 255, 255, 0.16);
+  --lf-glass-border: var(--lf-border);
+  --lf-text-primary: #f5f5f7;
+  --lf-text-secondary: #a1a1aa;
+  --lf-player-bg: rgba(18, 18, 20, 0.76);
+  --lf-player-hover: rgba(34, 34, 38, 0.86);
+  --lf-player-border: rgba(255, 255, 255, 0.22);
+}
+
+html[data-lf-theme="graphite"] {
+  --lf-page-bg: radial-gradient(circle at 20% 10%, #26282e 0%, #16171b 55%, #101114 100%);
+  --lf-glass-bg: rgba(32, 32, 36, 0.68);
+  --lf-glass-hover: rgba(48, 48, 54, 0.80);
+  --lf-border: rgba(255, 255, 255, 0.20);
+  --lf-glass-border: var(--lf-border);
+  --lf-text-primary: #f5f5f7;
+  --lf-text-secondary: #a8a8b3;
+  --lf-player-bg: rgba(32, 32, 36, 0.76);
+  --lf-player-hover: rgba(48, 48, 54, 0.86);
+  --lf-player-border: rgba(255, 255, 255, 0.24);
+}
+
+html[data-lf-theme="emerald"] {
+  --lf-page-bg: radial-gradient(circle at 18% 12%, #0e2e27 0%, #071814 55%, #040e0c 100%);
+  --lf-glass-bg: rgba(12, 32, 28, 0.68);
+  --lf-glass-hover: rgba(20, 52, 45, 0.80);
+  --lf-border: rgba(110, 231, 183, 0.24);
+  --lf-glass-border: var(--lf-border);
+  --lf-text-primary: #ecfdf5;
+  --lf-text-secondary: #9ac5b8;
+  --lf-player-bg: rgba(12, 32, 28, 0.76);
+  --lf-player-hover: rgba(20, 52, 45, 0.86);
+  --lf-player-border: rgba(110, 231, 183, 0.26);
+}
+
+html[data-lf-theme="ruby"] {
+  --lf-page-bg: radial-gradient(circle at 18% 12%, #33101b 0%, #19070d 55%, #100408 100%);
+  --lf-glass-bg: rgba(38, 12, 20, 0.68);
+  --lf-glass-hover: rgba(58, 18, 30, 0.80);
+  --lf-border: rgba(251, 113, 133, 0.24);
+  --lf-glass-border: var(--lf-border);
+  --lf-text-primary: #fff1f2;
+  --lf-text-secondary: #c9a3ae;
+  --lf-player-bg: rgba(38, 12, 20, 0.76);
+  --lf-player-hover: rgba(58, 18, 30, 0.86);
+  --lf-player-border: rgba(251, 113, 133, 0.26);
+}
+
+/* Active Glass Mode Variables (dark preset tokens by default; Light Mode frosted surfaces below) */
+html.ytf-glass-theme {
   --ytf-surface-blur: blur(10px) saturate(140%);
-  --ytf-balloon-bg: rgba(255, 255, 255, 0.045);
-  --ytf-balloon-hover-bg: rgba(255, 255, 255, 0.085);
-  --ytf-balloon-border: rgba(255, 255, 255, 0.20);
-  --ytf-balloon-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.38), inset 0 -1px 1px rgba(255, 255, 255, 0.10), 0 4px 16px rgba(0, 0, 0, 0.22);
-  --ytf-balloon-hover-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.16), 0 8px 22px rgba(0, 0, 0, 0.30);
-  --ytf-card-bg: rgba(255, 255, 255, 0.045);
-  --ytf-search-divider: rgba(255, 255, 255, 0.14);
-  --ytf-overlay-bg: rgba(18, 22, 31, 0.84);
-  --ytf-hub-card-bg: rgba(255, 255, 255, 0.045);
-  --ytf-hub-border: rgba(255, 255, 255, 0.22);
-  --ytf-hub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 12px 32px rgba(0, 0, 0, 0.26);
-  --ytf-tile-bg: rgba(255, 255, 255, 0.055);
-  --ytf-tile-hover-bg: rgba(255, 255, 255, 0.11);
-  --ytf-tile-specular-top: rgba(255, 255, 255, 0.36);
+  --ytf-masthead-bg: var(--lf-glass-bg);
+  --ytf-chrome-bg: var(--lf-glass-bg);
+  --ytf-balloon-bg: var(--lf-glass-bg);
+  --ytf-balloon-hover-bg: var(--lf-glass-hover);
+  --ytf-balloon-border: var(--lf-border);
+  --ytf-balloon-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.32), inset 0 -1px 1px rgba(255, 255, 255, 0.08), 0 4px 16px rgba(0, 0, 0, 0.24);
+  --ytf-balloon-hover-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.14), 0 8px 22px rgba(0, 0, 0, 0.32);
+  --ytf-card-bg: var(--lf-glass-bg);
+  --ytf-search-divider: var(--lf-border);
+  --ytf-overlay-bg: var(--lf-glass-bg);
+  --ytf-hub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.34), 0 12px 32px rgba(0, 0, 0, 0.28);
+  --ytf-tile-bg: var(--lf-glass-bg);
+  --ytf-tile-hover-bg: var(--lf-glass-hover);
+  --ytf-tile-specular-top: var(--lf-border);
   --ytf-sub-bg: rgba(255, 255, 255, 0.22);
   --ytf-sub-hover-bg: rgba(255, 255, 255, 0.30);
   --ytf-sub-border: rgba(255, 255, 255, 0.42);
   --ytf-sub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.22);
   --ytf-sub-color: #ffffff;
-  --ytf-sub-tonal-bg: rgba(255, 255, 255, 0.12);
-  --ytf-action-bg: rgba(255, 255, 255, 0.065);
-  --ytf-action-border: rgba(255, 255, 255, 0.22);
-  --ytf-action-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42), 0 2px 10px rgba(0, 0, 0, 0.18);
-  --ytf-like-divider: rgba(255, 255, 255, 0.16);
-  --ytf-expand-bg: rgba(255, 255, 255, 0.08);
-  --ytf-expand-border: rgba(255, 255, 255, 0.22);
+  --ytf-sub-tonal-bg: var(--lf-glass-bg);
+  --ytf-action-bg: var(--lf-glass-bg);
+  --ytf-action-border: var(--lf-border);
+  --ytf-action-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.38), 0 2px 10px rgba(0, 0, 0, 0.18);
+  --ytf-like-divider: var(--lf-border);
+  --ytf-expand-bg: var(--lf-glass-hover);
+  --ytf-expand-border: var(--lf-border);
 }
 
-/* Ambient Page Backdrop */
-html.ytf-glass-theme,
-html.ytf-glass-theme body,
-html.ytf-glass-theme ytd-app {
-  background: var(--ytf-canvas-bg) !important;
+html[data-lf-theme]:not([data-lf-theme=""]),
+html[data-lf-theme]:not([data-lf-theme=""])[dark],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) {
+  color-scheme: dark !important;
+  color: #f1f1f1 !important;
+  --yt-spec-base-background: var(--lf-page-bg) !important;
+  --yt-spec-raised-background: var(--lf-glass-bg) !important;
+  --yt-spec-menu-background: var(--lf-glass-bg) !important;
+  --yt-spec-general-background-a: var(--lf-page-bg) !important;
+  --yt-spec-general-background-b: var(--lf-page-bg) !important;
+  --yt-spec-text-primary: #f1f1f1 !important;
+  --yt-spec-text-secondary: #aaaaaa !important;
+  --yt-spec-text-disabled: #717171 !important;
+  --yt-spec-10-percent-layer: var(--lf-border) !important;
+  --yt-spec-badge-chip-background: var(--lf-glass-bg) !important;
+  --yt-spec-icon-active-other: #ffffff !important;
+  --yt-spec-icon-inactive: #cccccc !important;
+  --yt-spec-icon-disabled: rgba(255, 255, 255, 0.35) !important;
+  --yt-spec-brand-icon-active: #ffffff !important;
+  --yt-spec-brand-icon-inactive: #ffffff !important;
+  --yt-spec-wordmark-text: #ffffff !important;
+  --yt-spec-call-to-action: #3ea6ff !important;
+  --yt-endpoint-color: #f1f1f1 !important;
+  --yt-endpoint-visited-color: #f1f1f1 !important;
+}
+
+/* Global Light-Text Fallback (prevents #0f0f0f text in Light Mode) */
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-app,
+html[data-lf-theme]:not([data-lf-theme=""]) yt-formatted-string,
+html[data-lf-theme]:not([data-lf-theme=""]) #video-title,
+html[data-lf-theme]:not([data-lf-theme=""]) #channel-name,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-guide-entry-renderer,
+html[data-lf-theme]:not([data-lf-theme=""]) yt-chip-cloud-chip-renderer,
+html[data-lf-theme]:not([data-lf-theme=""]) #content-text,
+html[data-lf-theme]:not([data-lf-theme=""]) .yt-core-attributed-string,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-video-owner-renderer #channel-name a,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-video-owner-renderer #attributed-channel-name a,
+html[data-lf-theme]:not([data-lf-theme=""]) #upload-info yt-attributed-view-model a,
+html[data-lf-theme]:not([data-lf-theme=""]) #upload-info .yt-core-attributed-string,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#expand,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#collapse {
+  color: #f1f1f1 !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) #metadata-line {
+  color: #aaaaaa !important;
+}
+
+/* Ambient Page Backdrop (Applies in both Light & Dark YouTube modes) */
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]),
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) body,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-app,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-browse,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy {
+  background: var(--lf-page-bg) !important;
   background-attachment: fixed !important;
 }
 
+html.ytf-glass-theme #content.ytd-app,
 html.ytf-glass-theme ytd-page-manager,
-html.ytf-glass-theme ytd-watch-flexy,
-html.ytf-glass-theme ytd-browse,
 html.ytf-glass-theme ytd-search,
+html.ytf-glass-theme ytd-two-column-browse-results-renderer,
+html.ytf-glass-theme ytd-rich-grid-renderer,
 html.ytf-glass-theme #columns.ytd-watch-flexy,
-html.ytf-glass-theme #primary.ytd-watch-flexy {
+html.ytf-glass-theme #primary.ytd-watch-flexy,
+html.ytf-glass-theme #secondary.ytd-watch-flexy {
   background: transparent !important;
+  background-color: transparent !important;
 }
 
 html.ytf-glass-theme #frosted-glass.ytd-app {
@@ -287,26 +376,49 @@ html.ytf-glass-theme #container.ytd-masthead {
   box-shadow: none !important;
 }
 
-/* Legible text & icons over bright scrolling thumbnails (Dark Mode) */
-html[dark].ytf-glass-theme #masthead-container input,
-html[dark].ytf-glass-theme #masthead-container .ytSearchboxComponentInput,
-html[dark].ytf-glass-theme yt-searchbox input,
-html[dark].ytf-glass-theme #masthead-container .yt-spec-button-shape-next,
-html[dark].ytf-glass-theme #masthead-container yt-formatted-string,
-html[dark].ytf-glass-theme yt-chip-cloud-chip-renderer #chip-container,
-html[dark].ytf-glass-theme ytd-watch-metadata #actions .yt-spec-button-shape-next,
-html[dark].ytf-glass-theme .yt-spec-button-shape-next--tonal,
-html[dark].ytf-glass-theme .yt-spec-button-shape-next--outline,
-html[dark].ytf-glass-theme #ytf-home-hub .ytf-hub-tile-label,
-html[dark].ytf-glass-theme #ytf-home-hub .ytf-hub-control-title {
+/* Legible text & icons over bright scrolling thumbnails */
+html.ytf-glass-theme[data-lf-theme] #masthead-container input,
+html.ytf-glass-theme[data-lf-theme] #masthead-container .ytSearchboxComponentInput,
+html.ytf-glass-theme[data-lf-theme] yt-searchbox input,
+html.ytf-glass-theme[data-lf-theme] #masthead-container .yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme] #masthead-container yt-formatted-string,
+html.ytf-glass-theme[data-lf-theme] yt-chip-cloud-chip-renderer #chip-container,
+html.ytf-glass-theme[data-lf-theme] ytd-watch-metadata #actions .yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme] .yt-spec-button-shape-next--tonal,
+html.ytf-glass-theme[data-lf-theme] .yt-spec-button-shape-next--outline,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-tile-label,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-control-title {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
 }
 
-html[dark].ytf-glass-theme #masthead-container yt-icon,
-html[dark].ytf-glass-theme #masthead-container svg,
-html[dark].ytf-glass-theme #masthead-container .yt-icon-shape svg,
-html[dark].ytf-glass-theme #ytf-home-hub .ytf-hub-tile-icon {
+html.ytf-glass-theme[data-lf-theme] #masthead-container yt-icon,
+html.ytf-glass-theme[data-lf-theme] #masthead-container svg,
+html.ytf-glass-theme[data-lf-theme] #masthead-container .yt-icon-shape svg,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-tile-icon {
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme] ytd-masthead yt-icon,
+html.ytf-glass-theme[data-lf-theme] ytd-masthead .yt-spec-icon-shape,
+html.ytf-glass-theme[data-lf-theme] ytd-masthead #guide-icon,
+html.ytf-glass-theme[data-lf-theme] #search-icon-legacy yt-icon,
+html.ytf-glass-theme[data-lf-theme] .ytSearchboxComponentSearchButton,
+html.ytf-glass-theme[data-lf-theme] #voice-search-button yt-icon,
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-menu-button-renderer yt-icon,
+html.ytf-glass-theme[data-lf-theme] ytd-notification-topbar-button-renderer yt-icon,
+html.ytf-glass-theme[data-lf-theme] ytd-masthead #buttons ytd-button-renderer .yt-spec-button-shape-next {
+  color: #f1f1f1 !important;
+}
+
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-logo-renderer #logo-icon svg path[fill="#212121"],
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-logo-renderer #logo-icon svg path[fill="#030303"],
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-logo-renderer #logo-icon svg path[fill="#282828"],
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-logo-renderer #logo-icon svg g[fill="#212121"] path,
+html.ytf-glass-theme[data-lf-theme] ytd-topbar-logo-renderer #logo-icon svg g[fill="#030303"] path,
+html.ytf-glass-theme[data-lf-theme] ytd-masthead yt-icon:not(#logo-icon) svg path:not([fill="#FF0000"]):not([fill="#f00"]):not([fill="#ff0000"]):not([fill="red"]),
+html.ytf-glass-theme[data-lf-theme] ytd-masthead .yt-spec-icon-shape svg path:not([fill="#FF0000"]):not([fill="#f00"]):not([fill="#ff0000"]):not([fill="red"]),
+html.ytf-glass-theme[data-lf-theme] #search-icon-legacy yt-icon svg path {
+  fill: #f1f1f1 !important;
 }
 
 /* Unified Search Bar Capsule (999px) */
@@ -374,7 +486,6 @@ html.ytf-glass-theme .yt-spec-button-shape-next--outline,
 html.ytf-glass-theme .yt-spec-button-shape-next--icon-button,
 html.ytf-glass-theme ytd-watch-metadata #actions .yt-spec-button-shape-next,
 html.ytf-glass-theme ytd-watch-metadata #top-row .yt-spec-button-shape-next,
-html.ytf-glass-theme ytd-subscription-notification-toggle-button-renderer-next .yt-spec-button-shape-next,
 html.ytf-glass-theme ytd-menu-renderer .yt-spec-button-shape-next {
   background: var(--ytf-balloon-bg) !important;
   border: 1px solid var(--ytf-balloon-border) !important;
@@ -412,6 +523,11 @@ html.ytf-glass-theme ytd-masthead yt-icon-button #button.yt-icon-button {
 html.ytf-glass-theme ytd-watch-metadata #actions {
   padding-right: 6px !important;
   overflow: visible !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #actions ytd-menu-renderer > yt-button-shape {
+  position: relative !important;
+  top: 3px !important;
 }
 
 html.ytf-glass-theme ytd-segmented-like-dislike-button-renderer,
@@ -563,6 +679,21 @@ html.ytf-glass-theme ytd-feed-filter-chip-bar-renderer #chips-wrapper {
   box-shadow: var(--ytf-balloon-shadow) !important;
 }
 
+html.ytf-glass-theme ytd-browse[page-subtype="channels"] ytd-feed-filter-chip-bar-renderer {
+  margin-top: 0 !important;
+  padding-top: 12px !important;
+  padding-bottom: 8px !important;
+  overflow: visible !important;
+}
+
+html.ytf-glass-theme ytd-browse[page-subtype="channels"] ytd-feed-filter-chip-bar-renderer #chips-wrapper {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  margin-top: 0 !important;
+  overflow: visible !important;
+}
+
 html.ytf-glass-theme ytd-feed-filter-chip-bar-renderer #left-arrow-button,
 html.ytf-glass-theme ytd-feed-filter-chip-bar-renderer #right-arrow-button,
 html.ytf-glass-theme ytd-feed-filter-chip-bar-renderer #left-arrow,
@@ -650,47 +781,46 @@ html.ytf-glass-theme ytd-guide-entry-renderer .yt-spec-touch-feedback-shape {
   opacity: 0 !important;
 }
 
-/* Channel Page Headers & Tab Bar (Visual Surface Only — Native Sticky Layout Preserved) */
+/* Channel Page Headers & Tab Bar (Seamless Full-Width Frosted Sticky Toolbar) */
 html.ytf-glass-theme ytd-tabbed-page-header,
 html.ytf-glass-theme ytd-c4-tabbed-header-renderer,
 html.ytf-glass-theme tp-yt-app-header,
-html.ytf-glass-theme #tabs-container {
+html.ytf-glass-theme tp-yt-app-header#header,
+html.ytf-glass-theme tp-yt-app-header #contentContainer,
+html.ytf-glass-theme ytd-tabbed-page-header #page-header-container,
+html.ytf-glass-theme ytd-tabbed-page-header #page-header,
+html.ytf-glass-theme ytd-browse #tabs-container,
+html.ytf-glass-theme ytd-browse[page-subtype="channels"] #tabsContainer,
+html.ytf-glass-theme ytd-browse #tabs-inner-container,
+html.ytf-glass-theme ytd-browse yt-tab-group-shape,
+html.ytf-glass-theme ytd-browse .yt-tab-group-shape-wiz__tabs,
+html.ytf-glass-theme ytd-tabbed-page-header #tabs-divider {
   --yt-spec-base-background: transparent !important;
   --yt-spec-general-background-a: transparent !important;
   --yt-spec-frosted-glass-desktop: transparent !important;
-}
-
-html.ytf-glass-theme #tabs-inner-container,
-html.ytf-glass-theme yt-tab-group-shape,
-html.ytf-glass-theme .yt-tab-group-shape-wiz__tabs,
-html.ytf-glass-theme ytd-tabbed-page-header #page-header-container,
-html.ytf-glass-theme ytd-tabbed-page-header #page-header,
-html.ytf-glass-theme tp-yt-app-header-layout #header {
-  --yt-spec-base-background: transparent !important;
-  --yt-spec-general-background-a: transparent !important;
   background: transparent !important;
   background-color: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border-bottom: none !important;
+  box-shadow: none !important;
 }
 
-html.ytf-glass-theme ytd-browse[page-subtype="channels"] #tabsContainer,
-html.ytf-glass-theme tp-yt-app-header #contentContainer {
-  background: rgba(18, 23, 34, 0.82) !important;
-  background-color: rgba(18, 23, 34, 0.82) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
-html.ytf-glass-theme:not([dark]) ytd-browse[page-subtype="channels"] #tabsContainer,
-html.ytf-glass-theme:not([dark]) tp-yt-app-header #contentContainer {
-  background: rgba(255, 255, 255, 0.85) !important;
-  background-color: rgba(255, 255, 255, 0.85) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+html.ytf-glass-theme tp-yt-app-toolbar.sticky,
+html.ytf-glass-theme ytd-tabbed-page-header tp-yt-app-toolbar {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-frosted-glass-desktop: transparent !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom: 1px solid var(--lf-border) !important;
+  box-shadow: none !important;
 }
 
 /* Liquid Glass Content Cards (20px) — Description, Comments, Playlists & Shelf Expanders */
-html.ytf-glass-theme ytd-watch-metadata {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -701,8 +831,8 @@ html.ytf-glass-theme ytd-watch-metadata {
   --yt-spec-additive-background: transparent !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata > #bottom-row > #description,
-html.ytf-glass-theme ytd-watch-metadata #description.ytd-watch-metadata {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata > #bottom-row > #description,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description.ytd-watch-metadata {
   --yt-spec-badge-chip-background: transparent !important;
   --yt-spec-raised-background: transparent !important;
   --yt-spec-additive-background: transparent !important;
@@ -714,13 +844,13 @@ html.ytf-glass-theme ytd-watch-metadata #description.ytd-watch-metadata {
   overflow: hidden !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata > #bottom-row > #description:not([is-expanded]):hover,
-html.ytf-glass-theme ytd-watch-metadata #description.ytd-watch-metadata:not([is-expanded]):hover {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata > #bottom-row > #description:not([is-expanded]):hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description.ytd-watch-metadata:not([is-expanded]):hover {
   background: var(--ytf-balloon-hover-bg) !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #bottom-row,
-html.ytf-glass-theme ytd-watch-metadata #description * {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #bottom-row,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description * {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -730,12 +860,12 @@ html.ytf-glass-theme ytd-watch-metadata #description * {
   backdrop-filter: none !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description yt-spec-button-shape-next .yt-spec-button-shape-next,
-html.ytf-glass-theme ytd-watch-metadata #description yt-button-view-model .yt-spec-button-shape-next,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--tonal,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--outline,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--filled,
-html.ytf-glass-theme ytd-watch-metadata #description a.yt-spec-button-shape-next {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description yt-spec-button-shape-next .yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description yt-button-view-model .yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--tonal,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--outline,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--filled,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description a.yt-spec-button-shape-next {
   background: var(--ytf-balloon-bg) !important;
   border: 1px solid var(--ytf-balloon-border) !important;
   border-radius: 999px !important;
@@ -747,73 +877,85 @@ html.ytf-glass-theme ytd-watch-metadata #description a.yt-spec-button-shape-next
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--filled {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--filled {
   color: var(--yt-spec-text-primary) !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description tp-yt-paper-button#expand[hidden],
-html.ytf-glass-theme ytd-watch-metadata #description tp-yt-paper-button#collapse[hidden],
-html.ytf-glass-theme ytd-watch-metadata #description #expand[hidden],
-html.ytf-glass-theme ytd-watch-metadata #description #collapse[hidden] {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description tp-yt-paper-button#expand[hidden],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description tp-yt-paper-button#collapse[hidden],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #expand[hidden],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #collapse[hidden] {
   display: none !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description tp-yt-paper-button#expand:not([hidden]),
-html.ytf-glass-theme ytd-watch-metadata #description tp-yt-paper-button#collapse:not([hidden]),
-html.ytf-glass-theme ytd-watch-metadata #description #expand:not([hidden]),
-html.ytf-glass-theme ytd-watch-metadata #description #collapse:not([hidden]) {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description tp-yt-paper-button#expand:not([hidden]),
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description tp-yt-paper-button#collapse:not([hidden]),
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #expand:not([hidden]),
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #collapse:not([hidden]),
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#expand:not([hidden]),
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#collapse:not([hidden]) {
   display: inline-flex !important;
   align-items: center !important;
-  margin-top: 8px !important;
-  padding: 4px 14px !important;
+  margin-top: 0 !important;
+  margin-left: 6px !important;
+  padding: 2px 10px !important;
   border-radius: 999px !important;
-  background: var(--ytf-expand-bg) !important;
+  background: var(--lf-glass-bg) !important;
   background-image: none !important;
-  border: 1px solid var(--ytf-expand-border) !important;
-  box-shadow: var(--ytf-balloon-shadow) !important;
-  transition:
-    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  color: #f1f1f1 !important;
+  border: 1px solid var(--lf-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: background 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description #expand:hover,
-html.ytf-glass-theme ytd-watch-metadata #description #collapse:hover,
-html.ytf-glass-theme ytd-watch-metadata #description yt-spec-button-shape-next .yt-spec-button-shape-next:hover,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--tonal:hover,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--outline:hover,
-html.ytf-glass-theme ytd-watch-metadata #description .yt-spec-button-shape-next--filled:hover,
-html.ytf-glass-theme ytd-watch-metadata #description a.yt-spec-button-shape-next:hover {
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander #expand-sizer {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #expand:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #collapse:hover,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#expand:hover,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-text-inline-expander tp-yt-paper-button#collapse:hover {
+  background: var(--lf-glass-hover) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description yt-spec-button-shape-next .yt-spec-button-shape-next:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--tonal:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--outline:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description .yt-spec-button-shape-next--filled:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description a.yt-spec-button-shape-next:hover {
   background: var(--ytf-balloon-hover-bg) !important;
   box-shadow: var(--ytf-balloon-hover-shadow) !important;
   transform: translateY(-1px);
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description[is-expanded],
-html.ytf-glass-theme ytd-watch-metadata #description #expanded,
-html.ytf-glass-theme ytd-watch-metadata #description ytd-structured-description-content-renderer {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description[is-expanded],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #expanded,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description ytd-structured-description-content-renderer {
   max-height: none !important;
 }
 
-html.ytf-glass-theme ytd-watch-metadata #description::before,
-html.ytf-glass-theme ytd-watch-metadata #description::after,
-html.ytf-glass-theme ytd-watch-metadata #description ytd-text-inline-expander::before,
-html.ytf-glass-theme ytd-watch-metadata #description ytd-text-inline-expander::after,
-html.ytf-glass-theme ytd-watch-metadata #description #snippet::after,
-html.ytf-glass-theme ytd-watch-metadata #description #description-inner::after {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description::before,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description::after,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description ytd-text-inline-expander::before,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description ytd-text-inline-expander::after,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #snippet::after,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-metadata #description #description-inner::after {
   display: none !important;
   content: none !important;
   background: none !important;
 }
 
 /* Prevent clipped pill borders on channel & description link button rows */
-html.ytf-glass-theme yt-button-view-model,
-html.ytf-glass-theme ytd-channel-about-metadata-renderer #links-container,
-html.ytf-glass-theme #structured-description,
-html.ytf-glass-theme ytd-video-description-infocards-section-renderer #buttons,
-html.ytf-glass-theme ytd-video-description-infocards-section-renderer #social-links,
-html.ytf-glass-theme ytd-structured-description-content-renderer #items {
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) yt-button-view-model,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-channel-about-metadata-renderer #links-container,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) #structured-description,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer #buttons,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer #social-links,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-structured-description-content-renderer #items {
   padding-top: 4px !important;
   padding-bottom: 4px !important;
   overflow: visible !important;
@@ -849,17 +991,146 @@ html.ytf-glass-theme ytd-comments #placeholder-area.ytd-comment-simplebox-render
   background-color: transparent !important;
 }
 
-html.ytf-glass-theme ytd-playlist-panel-renderer #container,
-html.ytf-glass-theme ytd-live-chat-frame {
+/* Single-Layer Liquid Glass Creator Badge in Comments */
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-author-comment-badge-renderer {
+  --yt-spec-inverted-background: transparent !important;
+  --yt-spec-text-primary-inverse: #ffffff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  border-radius: 999px !important;
+  padding: 1px 9px !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-author-comment-badge-renderer #container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-author-comment-badge-renderer a#name,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-author-comment-badge-renderer #author-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Unified Apple Music-Style Watch-Page Playlist Panel & Live Chat Card */
+html.ytf-glass-theme ytd-playlist-panel-renderer {
+  --yt-active-playlist-panel-item-background: transparent !important;
+  --yt-lightsource-section1-color: transparent !important;
+  --yt-lightsource-section2-color: transparent !important;
+  --yt-lightsource-section3-color: transparent !important;
+  --yt-lightsource-section4-color: transparent !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-renderer #container {
   background: var(--ytf-card-bg) !important;
   border: 1px solid var(--ytf-balloon-border) !important;
   border-radius: 20px !important;
   box-shadow: var(--ytf-balloon-shadow) !important;
+  overflow: hidden !important;
+}
+
+html.ytf-glass-theme ytd-live-chat-frame {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+html.ytf-glass-theme yt-live-chat-renderer {
+  --yt-live-chat-background-color: transparent !important;
+  --yt-live-chat-header-background-color: transparent !important;
+  --yt-live-chat-action-panel-background-color: transparent !important;
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: transparent !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  border-color: var(--lf-border) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+html.ytf-glass-theme yt-live-chat-header-renderer,
+html.ytf-glass-theme yt-live-chat-message-input-renderer {
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border-color: var(--lf-border) !important;
 }
 
 html.ytf-glass-theme ytd-playlist-panel-renderer .header.ytd-playlist-panel-renderer,
-html.ytf-glass-theme ytd-playlist-panel-renderer #items.ytd-playlist-panel-renderer {
+html.ytf-glass-theme ytd-playlist-panel-renderer #header-contents,
+html.ytf-glass-theme ytd-playlist-panel-renderer #items.ytd-playlist-panel-renderer,
+html.ytf-glass-theme ytd-playlist-panel-renderer .playlist-items {
   background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer #wc-endpoint,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer #container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer .yt-spec-touch-feedback-shape,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer yt-interaction {
+  display: none !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-thumbnail,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-thumbnail a#thumbnail {
+  border-radius: 8px !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  margin: 2px 6px !important;
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer:last-child,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer:last-of-type {
+  border-bottom: none !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer[selected] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Playlist item 3-dot action button: borderless/transparent at rest, subtle pill on hover */
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-menu-renderer .yt-spec-button-shape-next,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-menu-renderer yt-icon-button,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-menu-renderer yt-icon-button > button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-menu-renderer .yt-spec-button-shape-next:hover,
+html.ytf-glass-theme ytd-playlist-panel-video-renderer ytd-menu-renderer yt-icon-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  transform: none !important;
 }
 
 /* "Show more" Shelf Expander Pill (elevated cleanly above horizontal divider line) */
@@ -879,20 +1150,11 @@ html.ytf-glass-theme ytd-expander #more,
 html.ytf-glass-theme ytd-expander #less {
   position: relative !important;
   z-index: 2 !important;
-  background: rgba(20, 26, 38, 0.86) !important;
-  background-color: rgba(20, 26, 38, 0.86) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-glass-border) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
   border-radius: 999px !important;
-}
-
-html.ytf-glass-theme:not([dark]) ytd-rich-shelf-renderer #show-more-button button,
-html.ytf-glass-theme:not([dark]) ytd-shelf-renderer #show-more-button button,
-html.ytf-glass-theme:not([dark]) ytd-expander #more,
-html.ytf-glass-theme:not([dark]) ytd-expander #less {
-  background: rgba(255, 255, 255, 0.88) !important;
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(15, 23, 42, 0.16) !important;
 }
 
 /* 20px Rounded Corners on Thumbnails & Non-Fullscreen Player Wrapper */
@@ -907,6 +1169,26 @@ html.ytf-glass-theme .yt-thumbnail-view-model {
 html.ytf-glass-theme ytd-rich-item-renderer ytd-thumbnail:hover,
 html.ytf-glass-theme ytd-video-renderer ytd-thumbnail:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Channel Page Horizontal Shelf Padding & Hover Cards (prevent top-edge hover clipping) */
+html.ytf-glass-theme yt-horizontal-list-renderer #items,
+html.ytf-glass-theme ytd-item-section-renderer #contents {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html.ytf-glass-theme ytd-grid-video-renderer,
+html.ytf-glass-theme yt-lockup-view-model {
+  border-radius: 14px !important;
+  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.ytf-glass-theme ytd-grid-video-renderer:hover,
+html.ytf-glass-theme yt-lockup-view-model:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
 }
 
 html.ytf-glass-theme ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
@@ -931,19 +1213,99 @@ html.ytf-glass-theme ytd-watch-flexy[theater] #player-container {
   box-shadow: none !important;
 }
 
-/* Bottom-Right Miniplayer (translucent fill without continuous video-frame blur) */
-html.ytf-glass-theme ytd-miniplayer {
-  --yt-spec-raised-background: transparent !important;
-  background: var(--ytf-overlay-bg) !important;
-  border: 1px solid var(--ytf-balloon-border) !important;
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[full-bleed-player]:not([fullscreen]) #full-bleed-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[theater]:not([fullscreen]) #full-bleed-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[theater]:not([fullscreen]) #player-full-bleed-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[theater]:not([fullscreen]) #player-theater-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[theater]:not([fullscreen]) .html5-video-player:not(.ytp-fullscreen),
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[full-bleed-player]:not([fullscreen]) .html5-video-player:not(.ytp-fullscreen),
+html[data-lf-theme]:not([data-lf-theme=""]) #cinematics,
+html[data-lf-theme]:not([data-lf-theme=""]) #cinematics-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy:not([fullscreen]) #player-container-outer {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[fullscreen] #full-bleed-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[fullscreen] #player-full-bleed-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[fullscreen] #player-container-outer,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-watch-flexy[fullscreen] #player-container-inner,
+html[data-lf-theme]:not([data-lf-theme=""]) .html5-video-player.ytp-fullscreen,
+html[data-lf-theme]:not([data-lf-theme=""]):has(.ytp-fullscreen) #full-bleed-container {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+
+/* Bottom-Right Miniplayer & Queue Drawer (translucent fill without continuous video-frame blur) */
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer {
+  --yt-spec-base-background: var(--lf-glass-bg) !important;
+  --yt-spec-raised-background: var(--lf-glass-bg) !important;
+  --yt-spec-menu-background: var(--lf-glass-bg) !important;
+  background: transparent !important;
   border-radius: 16px !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
   overflow: hidden !important;
 }
 
-html.ytf-glass-theme ytd-miniplayer .info-bar.ytd-miniplayer {
-  background: transparent !important;
-  background-color: transparent !important;
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #card,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .ytd-miniplayer {
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .metadata,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer ytd-miniplayer-info-bar,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer [class*="metadata"] {
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  color: #f1f1f1 !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .metadata,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer ytd-miniplayer-info-bar {
+  border-top: 1px solid var(--lf-border) !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar #video-title,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar #video-title,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar .title,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar .title {
+  color: #f1f1f1 !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar #owner-name,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar #owner-name,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar .subtitle,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar .subtitle {
+  color: #aaaaaa !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar #expand-button,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar #expand-button,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar #expand-button yt-icon,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar #expand-button yt-icon,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer #info-bar #expand-button svg,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer .info-bar #expand-button svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-miniplayer ytd-playlist-panel-renderer {
+  --yt-spec-text-primary: #f1f1f1 !important;
+  --yt-spec-text-secondary: #aaaaaa !important;
+  --yt-spec-icon-active-other: #ffffff !important;
+  --yt-spec-icon-inactive: #cccccc !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border-top: 1px solid var(--lf-border) !important;
+  color: #f1f1f1 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -966,21 +1328,13 @@ html.ytf-glass-theme ytd-menu-popup-renderer,
 html.ytf-glass-theme tp-yt-paper-listbox {
   --yt-spec-menu-background: transparent !important;
   --yt-spec-raised-background: transparent !important;
-  background: rgba(18, 23, 34, 0.72) !important;
+  background: var(--lf-glass-bg) !important;
   -webkit-backdrop-filter: var(--ytf-surface-blur) !important;
   backdrop-filter: var(--ytf-surface-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid var(--lf-glass-border) !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
   border-radius: 20px !important;
   overflow: hidden !important;
-}
-
-html.ytf-glass-theme:not([dark]) tp-yt-iron-dropdown #contentWrapper,
-html.ytf-glass-theme:not([dark]) ytd-multi-page-menu-renderer,
-html.ytf-glass-theme:not([dark]) ytd-menu-popup-renderer,
-html.ytf-glass-theme:not([dark]) tp-yt-paper-listbox {
-  background: rgba(255, 255, 255, 0.78) !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
 }
 
 /* Prevent double-stacking glass when menus or contextual sheets sit inside #contentWrapper */
@@ -1001,7 +1355,6 @@ html.ytf-glass-theme #container.ytd-multi-page-menu-renderer,
 html.ytf-glass-theme #sections.ytd-multi-page-menu-renderer,
 html.ytf-glass-theme ytd-active-account-header-renderer,
 html.ytf-glass-theme yt-multi-page-menu-section-renderer,
-html.ytf-glass-theme ytd-multi-page-menu-renderer #header,
 html.ytf-glass-theme ytd-menu-popup-renderer #items,
 html.ytf-glass-theme tp-yt-paper-listbox #items,
 html.ytf-glass-theme ytd-compact-link-renderer tp-yt-paper-item,
@@ -1011,6 +1364,25 @@ html.ytf-glass-theme ytd-menu-navigation-item-renderer tp-yt-paper-item,
 html.ytf-glass-theme ytd-menu-navigation-item-renderer a#endpoint {
   background: transparent !important;
   background-color: transparent !important;
+}
+
+/* Notifications & Multi-Page Menu Header (transparent surface + subtle divider) */
+html.ytf-glass-theme ytd-multi-page-menu-renderer #header {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-brand-background-primary: transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: none !important;
+}
+
+html.ytf-glass-theme ytd-multi-page-menu-renderer ytd-simple-menu-header-renderer {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-brand-background-primary: transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 html.ytf-glass-theme ytd-compact-link-renderer,
@@ -1034,34 +1406,17 @@ html.ytf-glass-theme tp-yt-paper-listbox tp-yt-paper-item:hover {
   border-radius: 12px !important;
 }
 
-html.ytf-glass-theme:not([dark]) ytd-compact-link-renderer:hover,
-html.ytf-glass-theme:not([dark]) ytd-menu-service-item-renderer:hover,
-html.ytf-glass-theme:not([dark]) ytd-menu-navigation-item-renderer:hover,
-html.ytf-glass-theme:not([dark]) tp-yt-iron-dropdown tp-yt-paper-item:hover,
-html.ytf-glass-theme:not([dark]) ytd-menu-popup-renderer tp-yt-paper-item:hover,
-html.ytf-glass-theme:not([dark]) ytd-multi-page-menu-renderer tp-yt-paper-item:hover,
-html.ytf-glass-theme:not([dark]) tp-yt-paper-listbox tp-yt-paper-item:hover {
-  background: rgba(15, 23, 42, 0.08) !important;
-}
-
 /* Single Unified Translucent Glass Card for Newer Contextual Sheets ("You", "Subscriptions") */
 html.ytf-glass-theme yt-sheet-view-model,
 html.ytf-glass-theme .ytContextualSheetLayoutHost {
-  background: rgba(18, 23, 34, 0.48) !important;
-  background-color: rgba(18, 23, 34, 0.48) !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
   -webkit-backdrop-filter: var(--ytf-surface-blur) !important;
   backdrop-filter: var(--ytf-surface-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border: 1px solid var(--lf-glass-border) !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
   border-radius: 20px !important;
   overflow: hidden !important;
-}
-
-html.ytf-glass-theme:not([dark]) yt-sheet-view-model,
-html.ytf-glass-theme:not([dark]) .ytContextualSheetLayoutHost {
-  background: rgba(255, 255, 255, 0.58) !important;
-  background-color: rgba(255, 255, 255, 0.58) !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
 }
 
 html.ytf-glass-theme yt-sheet-view-model *:not(yt-list-item-view-model:hover),
@@ -1080,11 +1435,6 @@ html.ytf-glass-theme .ytContextualSheetLayoutHost yt-list-item-view-model:hover 
   border-radius: 12px !important;
 }
 
-html.ytf-glass-theme:not([dark]) yt-sheet-view-model yt-list-item-view-model:hover,
-html.ytf-glass-theme:not([dark]) .ytContextualSheetLayoutHost yt-list-item-view-model:hover {
-  background: rgba(15, 23, 42, 0.08) !important;
-}
-
 /* Share / Save-to-Playlist Modals & Search Autocomplete Dropdowns */
 html.ytf-glass-theme tp-yt-paper-dialog,
 html.ytf-glass-theme ytd-popup-container tp-yt-paper-dialog,
@@ -1094,23 +1444,13 @@ html.ytf-glass-theme .sbsb_a,
 html.ytf-glass-theme tp-yt-paper-listbox.ytd-searchbox {
   --yt-spec-menu-background: transparent !important;
   --yt-spec-raised-background: transparent !important;
-  background: rgba(18, 23, 34, 0.76) !important;
+  background: var(--lf-glass-bg) !important;
   -webkit-backdrop-filter: var(--ytf-surface-blur) !important;
   backdrop-filter: var(--ytf-surface-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid var(--lf-glass-border) !important;
   border-radius: 20px !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42) !important;
   overflow: hidden !important;
-}
-
-html.ytf-glass-theme:not([dark]) tp-yt-paper-dialog,
-html.ytf-glass-theme:not([dark]) ytd-popup-container tp-yt-paper-dialog,
-html.ytf-glass-theme:not([dark]) .ytSearchboxComponentSuggestionsContainer,
-html.ytf-glass-theme:not([dark]) .sbdd_b,
-html.ytf-glass-theme:not([dark]) .sbsb_a,
-html.ytf-glass-theme:not([dark]) tp-yt-paper-listbox.ytd-searchbox {
-  background: rgba(255, 255, 255, 0.84) !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
 }
 
 html.ytf-glass-theme .sbdd_b .sbsb_a,
@@ -1123,13 +1463,158 @@ html.ytf-glass-theme .sbsb_b {
   box-shadow: none !important;
 }
 
-/* Video Player Settings Gear Popup (always dark-frosted) */
+/* Popup Dialog Surface & Inner Text Contrast */
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-popup-container tp-yt-paper-dialog,
+html[data-lf-theme]:not([data-lf-theme=""]) yt-dialog-view-model,
+html[data-lf-theme]:not([data-lf-theme=""]) .yt-dialog-view-model__main-container {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: transparent !important;
+  --yt-spec-menu-background: transparent !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog yt-dialog-view-model,
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog .yt-dialog-view-model__main-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog .yt-list-item-view-model__title,
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog yt-list-item-view-model a,
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog .yt-core-attributed-string,
+html[data-lf-theme]:not([data-lf-theme=""]) tp-yt-paper-dialog h2 {
+  color: #f1f1f1 !important;
+}
+
+/* Engagement Panels ("Ask about this video" / Ask Gemini) & Fullscreen Description Drawer */
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: var(--lf-glass-hover) !important;
+  --yt-spec-menu-background: var(--lf-glass-bg) !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-additive-background: var(--lf-glass-hover) !important;
+  --yt-spec-badge-chip-background: var(--lf-glass-hover) !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-title-header-renderer,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer #header,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer #content,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer #footer,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer ytd-section-list-renderer,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer #contents,
+html[data-lf-theme]:not([data-lf-theme=""]) #panels ytd-engagement-panel-section-list-renderer #content {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--lf-border) !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer .yt-spec-button-shape-next--outline,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer .yt-spec-button-shape-next--tonal,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer yt-chip-cloud-chip-renderer #chip-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer yt-c3-material-button-renderer,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer [class*="input-container"],
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer [class*="prompt"] button {
+  background: var(--lf-glass-hover) !important;
+  background-color: var(--lf-glass-hover) !important;
+  border-color: var(--lf-border) !important;
+  color: #f1f1f1 !important;
+}
+
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer .yt-spec-button-shape-next--outline:hover,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer .yt-spec-button-shape-next--tonal:hover,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer yt-chip-cloud-chip-renderer:hover #chip-container,
+html[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer [class*="prompt"] button:hover {
+  background: var(--lf-glass-hover) !important;
+  background-color: var(--lf-glass-hover) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) #panels-full-bleed-container {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-additive-background: transparent !important;
+  --yt-spec-badge-chip-background: transparent !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border-left: 1px solid var(--lf-border) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) #panels-full-bleed-container ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"],
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] #header,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] #content,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] ytd-engagement-panel-title-header-renderer,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] ytd-structured-description-content-renderer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--lf-border) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] ytd-expandable-video-description-body-renderer,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] yt-video-attribute-view-model {
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  border-radius: 16px !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] ytd-expandable-video-description-body-renderer #description-inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer .yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer a.yt-spec-button-shape-next,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer button.yt-spec-button-shape-next {
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  border-radius: 999px !important;
+}
+
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer .yt-spec-button-shape-next:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer a.yt-spec-button-shape-next:hover,
+html.ytf-glass-theme[data-lf-theme]:not([data-lf-theme=""]) ytd-video-description-infocards-section-renderer button.yt-spec-button-shape-next:hover {
+  background: var(--lf-glass-hover) !important;
+  background-color: var(--lf-glass-hover) !important;
+}
+
+/* Search with Your Voice Modal */
+html.ytf-glass-theme tp-yt-paper-dialog:has(ytd-voice-search-dialog-renderer) {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+}
+
+html.ytf-glass-theme ytd-voice-search-dialog-renderer,
+html.ytf-glass-theme ytd-voice-search-dialog-renderer #header,
+html.ytf-glass-theme ytd-voice-search-dialog-renderer #content,
+html.ytf-glass-theme ytd-voice-search-dialog-renderer #footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--lf-border) !important;
+  box-shadow: none !important;
+}
+
+/* Video Player Settings Gear Popup (always dark-frosted, follows active tint preset) */
 html.ytf-glass-theme .ytp-popup.ytp-settings-menu,
 html.ytf-glass-theme .ytp-panel {
-  background: rgba(16, 20, 29, 0.74) !important;
+  background: var(--lf-player-bg) !important;
   -webkit-backdrop-filter: var(--ytf-surface-blur) !important;
   backdrop-filter: var(--ytf-surface-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid var(--lf-player-border) !important;
   border-radius: 16px !important;
 }
 
@@ -1144,12 +1629,12 @@ html.ytf-glass-theme .ytp-popup.ytp-settings-menu .ytp-panel {
 html.ytf-glass-theme tp-yt-paper-tooltip #tooltip,
 html.ytf-glass-theme yt-tooltip-view-model,
 html.ytf-glass-theme [class*="ytTooltipViewModel"] {
-  background: rgba(18, 23, 34, 0.86) !important;
-  background-color: rgba(18, 23, 34, 0.86) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: var(--lf-glass-bg) !important;
+  background-color: var(--lf-glass-bg) !important;
+  border: 1px solid var(--lf-border) !important;
   border-radius: 10px !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
-  color: #f8fafc !important;
+  color: var(--lf-text-primary) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1164,9 +1649,9 @@ html.ytf-glass-theme .ytp-caption-window-container .caption-window {
 
 html.ytf-glass-theme .ytp-caption-window-container .ytp-caption-segment {
   display: inline-block !important;
-  background: rgba(18, 22, 31, 0.74) !important;
+  background: var(--lf-player-bg) !important;
   border-radius: 12px !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border: 1px solid var(--lf-player-border) !important;
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
   padding: 4px 12px !important;
   color: #ffffff !important;
@@ -1213,8 +1698,8 @@ html.ytf-glass-theme .html5-video-player .ytp-time-display,
 html.ytf-glass-theme .html5-video-player .ytp-chapter-container:not(:empty):not([style*="display: none"]),
 html.ytf-glass-theme .html5-video-player .ytp-right-controls .ytp-button {
   border-radius: 999px !important;
-  background: rgba(18, 22, 31, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: var(--lf-player-bg) !important;
+  border: 1px solid var(--lf-player-border) !important;
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.28) !important;
   color: #ffffff !important;
   transition:
@@ -1231,7 +1716,7 @@ html.ytf-glass-theme .html5-video-player .ytp-volume-area:hover,
 html.ytf-glass-theme .html5-video-player .ytp-time-display:hover,
 html.ytf-glass-theme .html5-video-player .ytp-chapter-container:not(:empty):not([style*="display: none"]):hover,
 html.ytf-glass-theme .html5-video-player .ytp-right-controls .ytp-button:hover {
-  background: rgba(28, 34, 48, 0.76) !important;
+  background: var(--lf-player-hover) !important;
   border-color: rgba(255, 255, 255, 0.38) !important;
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.6), 0 0 14px rgba(255, 255, 255, 0.24) !important;
 }
@@ -1281,7 +1766,6 @@ html.ytf-glass-theme .html5-video-player .ytp-volume-area {
   justify-content: center !important;
   min-width: 38px !important;
   padding: 0 !important;
-  border-radius: 999px !important;
 }
 
 html.ytf-glass-theme .html5-video-player .ytp-volume-area .ytp-mute-button {
@@ -1299,7 +1783,6 @@ html.ytf-glass-theme .html5-video-player .ytp-chapter-container:not(:empty):not(
   justify-content: center !important;
   padding: 0 14px !important;
   line-height: 1 !important;
-  border-radius: 999px !important;
 }
 
 html.ytf-glass-theme .html5-video-player .ytp-time-contents,
@@ -1440,17 +1923,17 @@ html.ytf-glass-theme .ytp-right-controls .ytp-subtitles-button svg path {
 
 /* Center Play/Pause Flash Bezel */
 html.ytf-glass-theme .html5-video-player .ytp-bezel {
-  background: rgba(18, 22, 31, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: var(--lf-player-bg) !important;
+  border: 1px solid var(--lf-player-border) !important;
   border-radius: 50% !important;
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 8px 28px rgba(0, 0, 0, 0.35) !important;
   color: #ffffff !important;
 }
 
 /* --------------------------------------------------------------------------
-   9. Home Focus Hub (#ytf-home-hub) — Dark & Light Mode Parity
+   9. Home Focus Hub (#lf-focus-dashboard) — Preset & Light Mode Parity
    -------------------------------------------------------------------------- */
-#ytf-home-hub {
+#lf-focus-dashboard {
   max-width: 960px;
   width: 100%;
   margin: 0 auto;
@@ -1676,77 +2159,174 @@ html.ytf-glass-theme .html5-video-player .ytp-bezel {
 }
 
 /* Liquid Glass Overrides for Home Focus Hub (blur ONLY on main .ytf-hub-card) */
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-card {
-  background: var(--ytf-hub-card-bg) !important;
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard {
+  color: var(--lf-text-primary) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-title,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-card-title,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-tile,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-tile-label,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-control-title {
+  color: var(--lf-text-primary) !important;
+}
+
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-subtitle,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-control-subtitle,
+html.ytf-glass-theme[data-lf-theme] #lf-focus-dashboard .ytf-hub-status {
+  color: var(--lf-text-secondary) !important;
+}
+
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-card {
+  background: var(--lf-glass-bg) !important;
   -webkit-backdrop-filter: var(--ytf-surface-blur) !important;
   backdrop-filter: var(--ytf-surface-blur) !important;
-  border: 1px solid var(--ytf-hub-border) !important;
+  border: 1px solid var(--lf-border) !important;
   border-radius: 24px !important;
   box-shadow: var(--ytf-hub-shadow) !important;
 }
 
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-tile {
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-tile {
   background: var(--ytf-tile-bg) !important;
-  border: 1px solid var(--ytf-hub-border) !important;
+  border: 1px solid var(--lf-border) !important;
   border-top-color: var(--ytf-tile-specular-top) !important;
   border-radius: 22px !important;
   box-shadow: var(--ytf-balloon-shadow) !important;
 }
 
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-tile:hover {
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-tile:hover {
   background: var(--ytf-tile-hover-bg) !important;
   box-shadow: var(--ytf-balloon-hover-shadow) !important;
   transform: translateY(-3px);
 }
 
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-control-row,
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-status {
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-control-row,
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-status {
   background: var(--ytf-balloon-bg) !important;
-  border: 1px solid var(--ytf-hub-border) !important;
+  border: 1px solid var(--lf-border) !important;
   border-radius: 999px !important;
   box-shadow: var(--ytf-balloon-shadow) !important;
 }
 
-html.ytf-glass-theme #ytf-home-hub .ytf-hub-control-row:hover {
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-control-row:hover {
   background: var(--ytf-balloon-hover-bg) !important;
   box-shadow: var(--ytf-balloon-hover-shadow) !important;
   transform: translateY(-2px);
 }
 
-/* Light Mode Contrast Parity for Home Focus Hub */
-html:not([dark]) #ytf-home-hub,
-html:not([dark]) #ytf-home-hub .ytf-hub-title,
-html:not([dark]) #ytf-home-hub .ytf-hub-card-title,
-html:not([dark]) #ytf-home-hub .ytf-hub-tile,
-html:not([dark]) #ytf-home-hub .ytf-hub-tile-label,
-html:not([dark]) #ytf-home-hub .ytf-hub-control-title {
+/* Dashboard Glass Tint Swatches (inside YT Focus Controls card) */
+.ytf-hub-tint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 14px 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2));
+  background: var(--yt-spec-badge-chip-background, rgba(128, 128, 128, 0.12));
+}
+
+html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-tint-row {
+  background: var(--ytf-balloon-bg) !important;
+  border: 1px solid var(--lf-border) !important;
+  box-shadow: var(--ytf-balloon-shadow) !important;
+}
+
+.ytf-hub-tint-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ytf-hub-tint-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 2px 5px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ytf-hub-tint-swatch[data-lf-swatch="midnight"] {
+  background: radial-gradient(circle at 30% 28%, #274b8f 0%, #0f1f40 62%, #070d19 100%);
+}
+
+.ytf-hub-tint-swatch[data-lf-swatch="obsidian"] {
+  background: radial-gradient(circle at 30% 28%, #34343b 0%, #0e0e11 62%, #000000 100%);
+}
+
+.ytf-hub-tint-swatch[data-lf-swatch="graphite"] {
+  background: radial-gradient(circle at 30% 28%, #565661 0%, #27272c 62%, #141416 100%);
+}
+
+.ytf-hub-tint-swatch[data-lf-swatch="emerald"] {
+  background: radial-gradient(circle at 30% 28%, #1e6f5f 0%, #0c2e27 62%, #061311 100%);
+}
+
+.ytf-hub-tint-swatch[data-lf-swatch="ruby"] {
+  background: radial-gradient(circle at 30% 28%, #9f2948 0%, #441020 62%, #16070c 100%);
+}
+
+.ytf-hub-tint-swatch:hover {
+  transform: scale(1.1);
+}
+
+.ytf-hub-tint-swatch.is-active {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1.5px rgba(10, 14, 23, 0.85), 0 0 0 3px #ffffff, inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  transform: scale(1.06);
+}
+
+.ytf-hub-tint-swatch:focus-visible {
+  outline: 2px solid rgba(10, 132, 255, 0.72);
+  outline-offset: 3px;
+}
+
+/* Non-Glass YouTube Light Mode Contrast Parity for Home Focus Hub */
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-title,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-card-title,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile-label,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-control-title {
   color: #0f172a !important;
   text-shadow: none !important;
 }
 
-html:not([dark]) #ytf-home-hub .ytf-hub-subtitle,
-html:not([dark]) #ytf-home-hub .ytf-hub-control-subtitle,
-html:not([dark]) #ytf-home-hub .ytf-hub-status {
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-subtitle,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-control-subtitle,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-status {
   color: #475569 !important;
 }
 
-html:not([dark]) #ytf-home-hub .ytf-hub-tile-icon,
-html:not([dark]) #ytf-home-hub .ytf-hub-tile svg {
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile-icon,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile svg {
   color: #1e293b !important;
   fill: currentColor !important;
   opacity: 0.9 !important;
 }
 
-html:not([dark]) #ytf-home-hub .ytf-hub-card,
-html:not([dark]) #ytf-home-hub .ytf-hub-tile,
-html:not([dark]) #ytf-home-hub .ytf-hub-control-row,
-html:not([dark]) #ytf-home-hub .ytf-hub-status {
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-card,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-control-row,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tint-row,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-status {
   border: 1px solid rgba(15, 23, 42, 0.12) !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
 }
 
-html:not([dark]) #ytf-home-hub .ytf-hub-tile:hover,
-html:not([dark]) #ytf-home-hub .ytf-hub-control-row:hover {
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tile:hover,
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-control-row:hover {
   border-color: rgba(15, 23, 42, 0.18) !important;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10) !important;
+}
+
+html:not(.ytf-glass-theme):not([dark]) #lf-focus-dashboard .ytf-hub-tint-swatch.is-active {
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.95), 0 0 0 3px #111318, inset 0 1px 1px rgba(255, 255, 255, 0.55);
 }

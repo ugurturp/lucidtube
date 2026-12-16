@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "YT Focus",
-  "version": "0.1.0",
-  "description": "Lightweight, distraction-free YouTube experience with optional macOS frosted-glass styling.",
+  "name": "LucidTube — Liquid Glass & Focus for YouTube",
+  "short_name": "LucidTube",
+  "version": "1.0.0",
+  "description": "Distraction-free YouTube with 5 Apple Liquid Glass themes, Focus Mode dashboard, and instant clutter toggles.",
   "permissions": [
     "storage"
   ],
@@ -21,7 +22,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "YT Focus",
+    "default_title": "LucidTube",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -40,6 +41,7 @@
       "css": [
         "styles.css"
       ],
+      "all_frames": true,
       "run_at": "document_start"
     }
   ]

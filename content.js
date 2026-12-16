@@ -18,6 +18,17 @@
   };
 
   const SETTING_KEYS = Object.keys(CLASS_MAP);
+  const DEFAULT_LF_THEME = "midnight";
+  const LF_THEME_PRESETS = [
+    { id: "midnight", label: "Midnight" },
+    { id: "obsidian", label: "Obsidian (OLED)" },
+    { id: "graphite", label: "Graphite" },
+    { id: "emerald", label: "Emerald" },
+    { id: "ruby", label: "Ruby" },
+  ];
+  const LF_THEME_LABELS = Object.fromEntries(LF_THEME_PRESETS.map((p) => [p.id, p.label]));
+  const VALID_LF_THEMES = new Set(LF_THEME_PRESETS.map((p) => p.id));
+  const LF_THEME_CACHE_KEY = "ytf_lf_theme";
 
   const CONTROL_ITEMS = [
     { key: "hideShorts", title: "Hide Shorts", subtitle: "Shelves, sidebar tab & feed cards" },
@@ -58,8 +69,112 @@
     "ytd-grid-video-renderer, ytd-rich-item-renderer, ytd-compact-video-renderer, " +
     "ytd-rich-section-renderer, grid-shelf-view-model";
 
+  let currentLfTheme = DEFAULT_LF_THEME;
+  try {
+    const cached = window.localStorage.getItem(LF_THEME_CACHE_KEY);
+    if (VALID_LF_THEMES.has(cached)) currentLfTheme = cached;
+  } catch (_) {
+    // Ignore storage access errors in restricted contexts.
+  }
+
+  const wasNativeDark = Boolean(document.documentElement && document.documentElement.hasAttribute("dark"));
+
+  function syncForcedDarkMode(active) {
+    const root = document.documentElement;
+    if (!root) return;
+    const ytdApp = document.querySelector("ytd-app");
+    if (active) {
+      if (!root.hasAttribute("dark")) root.setAttribute("dark", "");
+      if (ytdApp && !ytdApp.hasAttribute("dark")) ytdApp.setAttribute("dark", "");
+    } else if (!wasNativeDark) {
+      const darkTargets = [
+        root,
+        document.body,
+        ytdApp,
+        document.querySelector("ytd-watch-flexy"),
+        document.querySelector("ytd-watch-metadata"),
+      ];
+      for (let i = 0; i < darkTargets.length; i += 1) {
+        const el = darkTargets[i];
+        if (el && el.hasAttribute("dark")) el.removeAttribute("dark");
+      }
+    } else {
+      if (!root.hasAttribute("dark")) root.setAttribute("dark", "");
+      if (ytdApp && !ytdApp.hasAttribute("dark")) ytdApp.setAttribute("dark", "");
+    }
+  }
+
+  // In iframes (e.g. Live Chat /live_chat), sync Liquid Glass theme attributes only.
+  if (window.top !== window.self) {
+    let subframeMasterEnabled = true;
+    let subframeGlassEnabled = DEFAULTS.macosGlass;
+    const applySubframeTheme = (theme, glassEnabled, masterEnabled) => {
+      const normalized = VALID_LF_THEMES.has(theme) ? theme : DEFAULT_LF_THEME;
+      currentLfTheme = normalized;
+      if (glassEnabled !== undefined) subframeGlassEnabled = Boolean(glassEnabled);
+      if (masterEnabled !== undefined) subframeMasterEnabled = Boolean(masterEnabled);
+      const active = subframeMasterEnabled && subframeGlassEnabled;
+      const root = document.documentElement;
+      if (!root) return;
+      root.classList.toggle(CLASS_MAP.macosGlass, active);
+      if (active) {
+        if (root.getAttribute("data-lf-theme") !== normalized) {
+          root.setAttribute("data-lf-theme", normalized);
+        }
+      } else if (root.hasAttribute("data-lf-theme")) {
+        root.removeAttribute("data-lf-theme");
+      }
+      syncForcedDarkMode(active);
+    };
+
+    applySubframeTheme(currentLfTheme, DEFAULTS.macosGlass, true);
+
+    if (document.documentElement) {
+      const subframeObserver = new MutationObserver(() => {
+        const root = document.documentElement;
+        if (!root || !subframeMasterEnabled || !subframeGlassEnabled) return;
+        if (root.getAttribute("data-lf-theme") !== currentLfTheme) {
+          root.setAttribute("data-lf-theme", currentLfTheme);
+        }
+        if (!root.hasAttribute("dark")) {
+          root.setAttribute("dark", "");
+        }
+      });
+      subframeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["dark", "data-lf-theme"],
+      });
+    }
+
+    chrome.storage.local.get(
+      { enabled: true, macosGlass: DEFAULTS.macosGlass, lfTheme: DEFAULT_LF_THEME },
+      (stored) => {
+        if (chrome.runtime && chrome.runtime.lastError) return;
+        applySubframeTheme(stored.lfTheme, stored.macosGlass, stored.enabled !== false);
+      }
+    );
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== "local" || !changes) return;
+      const nextTheme = "lfTheme" in changes ? changes.lfTheme.newValue : currentLfTheme;
+      const nextGlass =
+        "macosGlass" in changes
+          ? changes.macosGlass.newValue === undefined
+            ? DEFAULTS.macosGlass
+            : Boolean(changes.macosGlass.newValue)
+          : undefined;
+      const nextMaster =
+        "enabled" in changes ? changes.enabled.newValue !== false : undefined;
+      if ("lfTheme" in changes || "macosGlass" in changes || "enabled" in changes) {
+        applySubframeTheme(nextTheme, nextGlass, nextMaster);
+      }
+    });
+
+    return;
+  }
+
+  let isMasterEnabled = true;
   let currentSettings = { ...DEFAULTS };
-  let lastSavedTheme = null;
   let lastHubSignature = "";
   let hiddenContainerSelector = "";
   let hiddenVideoQuery = "";
@@ -130,7 +245,7 @@
     if (!guide) return;
 
     const sections = guide.querySelectorAll("ytd-guide-section-renderer");
-    if (!currentSettings.hideHomeFeed) {
+    if (!isMasterEnabled || !currentSettings.hideHomeFeed) {
       for (let i = 0; i < sections.length; i += 1) {
         sections[i].removeAttribute("data-ytf-subs-section");
       }
@@ -204,8 +319,27 @@
     return { hrefs, signature: hrefs.join("|") };
   }
 
+  function syncHubThemeSwatches() {
+    const hub = document.getElementById("lf-focus-dashboard");
+    if (!hub) return;
+
+    const swatches = hub.querySelectorAll(".ytf-hub-tint-swatch[data-lf-swatch]");
+    for (let i = 0; i < swatches.length; i += 1) {
+      const btn = swatches[i];
+      const isActive = btn.getAttribute("data-lf-swatch") === currentLfTheme;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+    }
+
+    const tintLabel = document.getElementById("ytfHubTintLabel");
+    if (tintLabel) {
+      const nextLabel = LF_THEME_LABELS[currentLfTheme] || LF_THEME_LABELS[DEFAULT_LF_THEME];
+      if (tintLabel.textContent !== nextLabel) tintLabel.textContent = nextLabel;
+    }
+  }
+
   function syncHubControlStates() {
-    const hub = document.getElementById("ytf-home-hub");
+    const hub = document.getElementById("lf-focus-dashboard");
     if (!hub) return;
 
     const inputs = hub.querySelectorAll("input[data-ytf-setting]");
@@ -222,6 +356,8 @@
       const nextText = `${activeCount} of ${CONTROL_ITEMS.length} active`;
       if (statusEl.textContent !== nextText) statusEl.textContent = nextText;
     }
+
+    syncHubThemeSwatches();
   }
 
   function renderHomeFocusHub() {
@@ -229,7 +365,7 @@
     if (!homeHost) return false;
 
     const { hrefs, signature } = extractYouItems();
-    const existing = document.getElementById("ytf-home-hub");
+    const existing = document.getElementById("lf-focus-dashboard");
     if (existing && existing.parentNode === homeHost && signature === lastHubSignature) {
       syncHubControlStates();
       return true;
@@ -238,7 +374,7 @@
     lastHubSignature = signature;
 
     const hub = createEl("section");
-    hub.id = "ytf-home-hub";
+    hub.id = "lf-focus-dashboard";
     hub.setAttribute("aria-label", "YT Focus Home Hub");
 
     const header = createEl("header", "ytf-hub-header");
@@ -310,6 +446,57 @@
     }
 
     controlsCard.appendChild(controlsList);
+
+    const tintRow = createEl("div", "ytf-hub-tint-row");
+    const tintCopy = createEl("span", "ytf-hub-control-copy");
+    tintCopy.appendChild(createEl("span", "ytf-hub-control-title", "Glass Tint"));
+    const tintLabelEl = createEl(
+      "span",
+      "ytf-hub-control-subtitle",
+      LF_THEME_LABELS[currentLfTheme] || LF_THEME_LABELS[DEFAULT_LF_THEME]
+    );
+    tintLabelEl.id = "ytfHubTintLabel";
+    tintCopy.appendChild(tintLabelEl);
+
+    const swatchesWrap = createEl("div", "ytf-hub-tint-swatches");
+    swatchesWrap.setAttribute("role", "radiogroup");
+    swatchesWrap.setAttribute("aria-label", "Liquid Glass background tint");
+
+    const swatchButtons = [];
+    for (let i = 0; i < LF_THEME_PRESETS.length; i += 1) {
+      const preset = LF_THEME_PRESETS[i];
+      const btn = createEl("button", "ytf-hub-tint-swatch");
+      btn.type = "button";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("data-lf-swatch", preset.id);
+      btn.setAttribute("title", preset.label);
+      btn.setAttribute("aria-label", preset.label);
+      const isActive = preset.id === currentLfTheme;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+
+      btn.addEventListener("click", () => {
+        applyLfTheme(preset.id, true);
+        chrome.storage.local.set({ lfTheme: preset.id });
+      });
+
+      btn.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const delta = event.key === "ArrowRight" ? 1 : -1;
+        const nextBtn = swatchButtons[(i + delta + swatchButtons.length) % swatchButtons.length];
+        nextBtn.focus();
+        nextBtn.click();
+      });
+
+      swatchButtons.push(btn);
+      swatchesWrap.appendChild(btn);
+    }
+
+    tintRow.appendChild(tintCopy);
+    tintRow.appendChild(swatchesWrap);
+    controlsCard.appendChild(tintRow);
+
     grid.appendChild(controlsCard);
     hub.appendChild(grid);
 
@@ -324,7 +511,7 @@
   }
 
   function removeHomeFocusHub() {
-    const existing = document.getElementById("ytf-home-hub");
+    const existing = document.getElementById("lf-focus-dashboard");
     if (existing) existing.remove();
     lastHubSignature = "";
   }
@@ -349,7 +536,7 @@
    * and automatic observer narrowing to #guide once YouTube's shell mounts.
    */
   function runUiSync() {
-    if (!currentSettings.hideHomeFeed) {
+    if (!isMasterEnabled || !currentSettings.hideHomeFeed) {
       applySidebarSubscriptionsOnly();
       removeHomeFocusHub();
       disconnectGuideObserver();
@@ -437,7 +624,7 @@
         for (let i = 0; i < mutations.length; i += 1) {
           const record = mutations[i];
           const target = record.target;
-          if (target && target.nodeType === 1 && (target.id === "movie_player" || target.id === "ytf-home-hub")) {
+          if (target && target.nodeType === 1 && (target.id === "movie_player" || target.id === "lf-focus-dashboard")) {
             continue;
           }
           const added = record.addedNodes;
@@ -451,7 +638,7 @@
         if (hasElement && shortsRafId === null) {
           shortsRafId = requestAnimationFrame(() => {
             shortsRafId = null;
-            if (currentSettings.hideShorts) {
+            if (isMasterEnabled && currentSettings.hideShorts) {
               pendingShortsRoots.forEach((node) => {
                 if (node.isConnected) markShortsInRoot(node);
               });
@@ -466,13 +653,13 @@
 
   function rebuildHiddenVideoQueries() {
     const selectors = [];
-    if (currentSettings.hideHomeFeed) {
+    if (isMasterEnabled && currentSettings.hideHomeFeed) {
       selectors.push(
         'ytd-browse[page-subtype="home"] ytd-rich-grid-renderer',
         'ytd-browse[page-subtype="home"] ytd-video-preview'
       );
     }
-    if (currentSettings.hideShorts) {
+    if (isMasterEnabled && currentSettings.hideShorts) {
       selectors.push(
         "ytd-reel-shelf-renderer",
         "ytd-rich-shelf-renderer[is-shorts]",
@@ -481,7 +668,7 @@
         '[data-ytf-shorts="true"]'
       );
     }
-    if (currentSettings.hideRecsComments) {
+    if (isMasterEnabled && currentSettings.hideRecsComments) {
       selectors.push("#secondary #related", "ytd-watch-next-secondary-results-renderer");
     }
     hiddenContainerSelector = selectors.join(", ");
@@ -513,14 +700,15 @@
 
     for (let i = 0; i < SETTING_KEYS.length; i += 1) {
       const key = SETTING_KEYS[i];
-      const shouldHave = Boolean(settings[key]);
+      const shouldHave = isMasterEnabled && Boolean(settings[key]);
       const cls = CLASS_MAP[key];
       if (root.classList.contains(cls) !== shouldHave) {
         root.classList.toggle(cls, shouldHave);
       }
     }
 
-    syncShortsFallbackObserver(Boolean(settings.hideShorts));
+    syncShortsFallbackObserver(isMasterEnabled && Boolean(settings.hideShorts));
+    applyLfTheme(currentLfTheme, false);
     runUiSync();
     syncHubControlStates();
     pauseHiddenVideos();
@@ -536,31 +724,57 @@
     true
   );
 
-  function syncYoutubeTheme() {
-    const root = document.documentElement;
-    if (!root) return;
-    const theme = root.hasAttribute("dark") ? "dark" : "light";
-    if (theme === lastSavedTheme) return;
-    lastSavedTheme = theme;
-    chrome.storage.local.set({ ytTheme: theme });
-  }
-
+  // Re-assert dark="" and data-lf-theme if YouTube strips them during SPA navigation.
   if (document.documentElement) {
-    const themeObserver = new MutationObserver(syncYoutubeTheme);
+    const themeObserver = new MutationObserver(() => {
+      const root = document.documentElement;
+      if (!root || !isMasterEnabled || !currentSettings.macosGlass) return;
+      if (root.getAttribute("data-lf-theme") !== currentLfTheme) {
+        root.setAttribute("data-lf-theme", currentLfTheme);
+      }
+      if (!root.hasAttribute("dark")) {
+        root.setAttribute("dark", "");
+      }
+    });
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["dark"],
+      attributeFilter: ["dark", "data-lf-theme"],
     });
   }
 
+  function applyLfTheme(theme, persistCache) {
+    const normalized = VALID_LF_THEMES.has(theme) ? theme : DEFAULT_LF_THEME;
+    currentLfTheme = normalized;
+    const root = document.documentElement;
+    const isGlassActive = isMasterEnabled && Boolean(currentSettings.macosGlass);
+    if (root) {
+      if (isGlassActive) {
+        if (root.getAttribute("data-lf-theme") !== normalized) {
+          root.setAttribute("data-lf-theme", normalized);
+        }
+      } else if (root.hasAttribute("data-lf-theme")) {
+        root.removeAttribute("data-lf-theme");
+      }
+    }
+    syncForcedDarkMode(isGlassActive);
+    syncHubThemeSwatches();
+    if (persistCache) {
+      try {
+        window.localStorage.setItem(LF_THEME_CACHE_KEY, normalized);
+      } catch (_) {
+        // Ignore storage write errors.
+      }
+    }
+  }
+
+  applyLfTheme(currentLfTheme, false);
   applySettings(currentSettings);
-  syncYoutubeTheme();
 
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
       () => {
-        syncYoutubeTheme();
+        syncForcedDarkMode(isMasterEnabled && Boolean(currentSettings.macosGlass));
         runUiSync();
         pauseHiddenVideos();
       },
@@ -568,9 +782,18 @@
     );
   }
 
-  chrome.storage.local.get(DEFAULTS, (stored) => {
+  chrome.storage.local.get({ ...DEFAULTS, enabled: true, lfTheme: DEFAULT_LF_THEME }, (stored) => {
     if (chrome.runtime && chrome.runtime.lastError) return;
+    const normalizedTheme = VALID_LF_THEMES.has(stored.lfTheme) ? stored.lfTheme : DEFAULT_LF_THEME;
+    if (stored.lfTheme !== normalizedTheme) {
+      chrome.storage.local.set({ lfTheme: normalizedTheme });
+    }
     let diff = false;
+    const nextEnabled = stored.enabled !== false;
+    if (isMasterEnabled !== nextEnabled) {
+      isMasterEnabled = nextEnabled;
+      diff = true;
+    }
     for (let i = 0; i < SETTING_KEYS.length; i += 1) {
       const key = SETTING_KEYS[i];
       const val = stored[key] === undefined ? DEFAULTS[key] : Boolean(stored[key]);
@@ -579,16 +802,28 @@
         diff = true;
       }
     }
+    applyLfTheme(normalizedTheme, true);
     if (diff) applySettings(currentSettings);
   });
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName !== "local") return;
+    if (areaName !== "local" || !changes) return;
+
+    if ("lfTheme" in changes && changes.lfTheme) {
+      applyLfTheme(changes.lfTheme.newValue, true);
+    }
 
     let changed = false;
+    if ("enabled" in changes && changes.enabled) {
+      const nextEnabled = changes.enabled.newValue !== false;
+      if (isMasterEnabled !== nextEnabled) {
+        isMasterEnabled = nextEnabled;
+        changed = true;
+      }
+    }
     for (let i = 0; i < SETTING_KEYS.length; i += 1) {
       const key = SETTING_KEYS[i];
-      if (Object.prototype.hasOwnProperty.call(changes, key)) {
+      if (key in changes && changes[key]) {
         const nextVal = changes[key].newValue;
         const normalized = nextVal === undefined ? DEFAULTS[key] : Boolean(nextVal);
         if (currentSettings[key] !== normalized) {
@@ -602,12 +837,11 @@
   });
 
   function handleSpaNavigation() {
+    syncForcedDarkMode(isMasterEnabled && Boolean(currentSettings.macosGlass));
     applySettings(currentSettings);
-    syncYoutubeTheme();
   }
 
   window.addEventListener("yt-navigate-finish", handleSpaNavigation);
   window.addEventListener("yt-page-data-updated", handleSpaNavigation);
   window.addEventListener("yt-guide-finish", scheduleUiSync);
-  window.addEventListener("popstate", handleSpaNavigation);
 })();
