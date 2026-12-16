@@ -14,7 +14,7 @@
         <span class="brand-title">LucidTube</span>
       </div>
       <div class="header-controls">
-        <span class="status-pill" id="statusCount">5 of 5 active</span>
+        <span class="status-pill" id="statusCount">6 of 6 active</span>
         <label class="switch switch--compact" title="Enable or pause LucidTube">
           <input type="checkbox" role="switch" id="toggleMasterEnabled" aria-label="Enable LucidTube" checked>
           <span class="switch-track" aria-hidden="true"></span>
@@ -22,7 +22,7 @@
       </div>
     </header>
 
-    <section class="glass-card" id="controlsCard" role="list" aria-label="YouTube focus controls">
+    <section class="glass-card" id="controlsCard" role="list" aria-label="Focus controls">
       <label class="toggle-row" role="listitem" for="toggleHideShorts">
         <span class="toggle-copy">
           <span class="toggle-title">Hide Shorts</span>
@@ -67,9 +67,20 @@
         </span>
       </label>
 
+      <label class="toggle-row" role="listitem" for="toggleHideNotifications">
+        <span class="toggle-copy">
+          <span class="toggle-title">Hide Notifications</span>
+          <span class="toggle-subtitle">Notification bell &amp; unread badge</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleHideNotifications" data-setting="hideNotifications" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
       <label class="toggle-row" role="listitem" for="toggleMacosGlass">
         <span class="toggle-copy">
-          <span class="toggle-title">macOS Glass Theme</span>
+          <span class="toggle-title">Liquid Glass Theme</span>
           <span class="toggle-subtitle">Frosted glass chrome &amp; cards</span>
         </span>
         <span class="switch">
@@ -90,8 +101,21 @@
           <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="emerald" title="Emerald" aria-label="Emerald"></button>
           <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="ruby" title="Ruby" aria-label="Ruby"></button>
         </div>
-        <span class="tint-note">Dark Liquid Glass presets — works in Light &amp; Dark YouTube modes</span>
+        <span class="tint-note">Dark Liquid Glass presets — works in Light &amp; Dark modes</span>
       </div>
+
+      <label class="name-row" role="listitem" for="inputDisplayName">
+        <span class="toggle-title">Greeting Name</span>
+        <input
+          type="text"
+          id="inputDisplayName"
+          class="name-input"
+          placeholder="Enter your name (optional)"
+          maxlength="24"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </label>
     </section>
   </main>
 

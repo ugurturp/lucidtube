@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YT Focus — Scoped Distraction-Free & Apple Liquid Glass Styles
+   LucidTube — Scoped Distraction-Free & Liquid Glass Styles
    All feature rules are strictly scoped to html.ytf-* state classes.
    ========================================================================== */
 
@@ -96,6 +96,14 @@ html.ytf-hide-invideo-recs .ytp-fullscreen-grid {
 }
 
 /* --------------------------------------------------------------------------
+   4b. Hide Notifications (html.ytf-hide-notifications)
+   -------------------------------------------------------------------------- */
+html.ytf-hide-notifications ytd-notification-topbar-button-renderer,
+html.ytf-hide-notifications ytd-masthead #buttons ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
    5. Shared Smooth Transitions & Reduced-Motion Support
    Scoped to major chrome/containers (never high-count feed thumbnails).
    -------------------------------------------------------------------------- */
@@ -172,8 +180,8 @@ ytd-watch-flexy:not([fullscreen]):not([theater]) #player-container-inner {
 }
 
 /* --------------------------------------------------------------------------
-   6. Apple Liquid Glass Theme & 5-Preset Dark Tints (html.ytf-glass-theme)
-   Preserves YouTube's native Light Mode colors and leaves player video untouched.
+   6. Liquid Glass Theme & 5-Preset Dark Tints (html.ytf-glass-theme)
+   Works in both Light & Dark appearance modes and leaves player video untouched.
    backdrop-filter is strictly limited to top-level floating surfaces (10px).
    -------------------------------------------------------------------------- */
 :root,
@@ -255,7 +263,6 @@ html.ytf-glass-theme {
   --ytf-balloon-hover-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.14), 0 8px 22px rgba(0, 0, 0, 0.32);
   --ytf-card-bg: var(--lf-glass-bg);
   --ytf-search-divider: var(--lf-border);
-  --ytf-overlay-bg: var(--lf-glass-bg);
   --ytf-hub-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.34), 0 12px 32px rgba(0, 0, 0, 0.28);
   --ytf-tile-bg: var(--lf-glass-bg);
   --ytf-tile-hover-bg: var(--lf-glass-hover);
@@ -270,8 +277,6 @@ html.ytf-glass-theme {
   --ytf-action-border: var(--lf-border);
   --ytf-action-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.38), 0 2px 10px rgba(0, 0, 0, 0.18);
   --ytf-like-divider: var(--lf-border);
-  --ytf-expand-bg: var(--lf-glass-hover);
-  --ytf-expand-border: var(--lf-border);
 }
 
 html[data-lf-theme]:not([data-lf-theme=""]),
@@ -1016,7 +1021,7 @@ html[data-lf-theme]:not([data-lf-theme=""]) ytd-author-comment-badge-renderer #a
   font-weight: 600 !important;
 }
 
-/* Unified Apple Music-Style Watch-Page Playlist Panel & Live Chat Card */
+/* Unified Watch-Page Playlist Panel & Live Chat Card */
 html.ytf-glass-theme ytd-playlist-panel-renderer {
   --yt-active-playlist-panel-item-background: transparent !important;
   --yt-lightsource-section1-color: transparent !important;
@@ -1949,10 +1954,13 @@ html.ytf-glass-theme .html5-video-player .ytp-bezel {
 }
 
 .ytf-hub-title {
-  margin: 0 0 4px;
-  font-size: 24px;
-  font-weight: 700;
+  margin: 0 0 6px;
+  font-family: "New York", "Iowan Old Style", "Charter", "Bitstream Charter", "Palatino Linotype", "Georgia", serif;
+  font-size: 38px;
+  font-weight: 400;
   letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .ytf-hub-subtitle {
@@ -2115,10 +2123,11 @@ html.ytf-glass-theme .html5-video-player .ytp-bezel {
 }
 
 .ytf-hub-switch-track {
+  box-sizing: border-box;
   width: 38px;
   height: 22px;
   border-radius: 999px;
-  background: rgba(120, 120, 128, 0.34);
+  background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -1px 2px rgba(0, 0, 0, 0.16);
   position: relative;
@@ -2131,8 +2140,9 @@ html.ytf-glass-theme .html5-video-player .ytp-bezel {
 .ytf-hub-switch-track::after {
   content: "";
   position: absolute;
-  top: 1px;
+  top: 50%;
   left: 1px;
+  transform: translate(0, -50%);
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -2140,17 +2150,20 @@ html.ytf-glass-theme .html5-video-player .ytp-bezel {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.18);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ytf-hub-switch input:checked + .ytf-hub-switch-track {
-  background: #30d158;
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 12px rgba(48, 209, 88, 0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.22) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .ytf-hub-switch input:checked + .ytf-hub-switch-track::after {
-  transform: translateX(16px);
+  transform: translate(16px, -50%);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .ytf-hub-switch input:focus-visible + .ytf-hub-switch-track {
@@ -2214,7 +2227,7 @@ html.ytf-glass-theme #lf-focus-dashboard .ytf-hub-control-row:hover {
   transform: translateY(-2px);
 }
 
-/* Dashboard Glass Tint Swatches (inside YT Focus Controls card) */
+/* Dashboard Glass Tint Swatches (inside Focus Controls card) */
 .ytf-hub-tint-row {
   display: flex;
   align-items: center;

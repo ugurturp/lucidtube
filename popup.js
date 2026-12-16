@@ -6,6 +6,7 @@
     hideHomeFeed: true,
     hideRecsComments: true,
     hideInVideoRecs: true,
+    hideNotifications: true,
     macosGlass: true,
   };
 
@@ -29,7 +30,9 @@
     const controlsCard = document.getElementById("controlsCard");
     const tintLabelEl = document.getElementById("tintLabel");
     const statusCountEl = document.getElementById("statusCount");
+    const displayNameInput = document.getElementById("inputDisplayName");
     let masterEnabled = true;
+    let lastSavedDisplayName = "";
 
     function updateStatusCount() {
       if (!statusCountEl) return;
@@ -81,21 +84,40 @@
       }
     }
 
-    chrome.storage.local.get({ ...DEFAULTS, enabled: true, lfTheme: DEFAULT_LF_THEME }, (stored) => {
-      if (chrome.runtime && chrome.runtime.lastError) {
-        renderMaster(true);
-        render(DEFAULTS);
-        renderTint(DEFAULT_LF_THEME);
-        return;
+    chrome.storage.local.get(
+      { ...DEFAULTS, enabled: true, lfTheme: DEFAULT_LF_THEME, displayName: "" },
+      (stored) => {
+        if (chrome.runtime && chrome.runtime.lastError) {
+          renderMaster(true);
+          render(DEFAULTS);
+          renderTint(DEFAULT_LF_THEME);
+          return;
+        }
+        const normalizedTheme = normalizeLfTheme(stored.lfTheme);
+        if (stored.lfTheme !== normalizedTheme) {
+          chrome.storage.local.set({ lfTheme: normalizedTheme });
+        }
+        renderMaster(stored.enabled !== false);
+        renderTint(normalizedTheme);
+        render({ ...DEFAULTS, ...stored });
+        if (displayNameInput) {
+          const initialName = typeof stored.displayName === "string" ? stored.displayName : "";
+          displayNameInput.value = initialName;
+          lastSavedDisplayName = initialName;
+        }
       }
-      const normalizedTheme = normalizeLfTheme(stored.lfTheme);
-      if (stored.lfTheme !== normalizedTheme) {
-        chrome.storage.local.set({ lfTheme: normalizedTheme });
-      }
-      renderMaster(stored.enabled !== false);
-      renderTint(normalizedTheme);
-      render({ ...DEFAULTS, ...stored });
-    });
+    );
+
+    if (displayNameInput) {
+      const saveDisplayName = () => {
+        const nextName = displayNameInput.value;
+        if (nextName === lastSavedDisplayName) return;
+        lastSavedDisplayName = nextName;
+        chrome.storage.local.set({ displayName: nextName });
+      };
+      displayNameInput.addEventListener("input", saveDisplayName);
+      displayNameInput.addEventListener("change", saveDisplayName);
+    }
 
     if (masterToggle) {
       masterToggle.addEventListener("change", () => {
@@ -113,17 +135,12 @@
       });
     }
 
-    // content.js picks this up instantly via chrome.storage.onChanged in every YouTube tab.
-    function persistTint(nextTheme) {
-      chrome.storage.local.set({ lfTheme: nextTheme });
-    }
-
     for (let i = 0; i < swatches.length; i += 1) {
       const btn = swatches[i];
       btn.addEventListener("click", () => {
         const nextTheme = normalizeLfTheme(btn.dataset.theme);
         renderTint(nextTheme);
-        persistTint(nextTheme);
+        chrome.storage.local.set({ lfTheme: nextTheme });
       });
 
       btn.addEventListener("keydown", (event) => {
@@ -145,6 +162,14 @@
 
       if (Object.prototype.hasOwnProperty.call(changes, "lfTheme")) {
         renderTint(changes.lfTheme.newValue);
+      }
+
+      if (Object.prototype.hasOwnProperty.call(changes, "displayName") && displayNameInput) {
+        const nextName = typeof changes.displayName.newValue === "string" ? changes.displayName.newValue : "";
+        lastSavedDisplayName = nextName;
+        if (displayNameInput.value !== nextName) {
+          displayNameInput.value = nextName;
+        }
       }
 
       let hasDomDiff = false;

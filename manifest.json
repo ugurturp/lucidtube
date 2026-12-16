@@ -3,16 +3,16 @@
   "name": "LucidTube — Liquid Glass & Focus for YouTube",
   "short_name": "LucidTube",
   "version": "1.0.0",
-  "description": "Distraction-free YouTube with 5 Apple Liquid Glass themes, Focus Mode dashboard, and instant clutter toggles.",
+  "description": "Distraction-free focus controls, 5 dark Liquid Glass themes, and a clean home dashboard for YouTube.",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
-    "*://*.youtube.com/*"
+    "*://www.youtube.com/*"
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "yt-focus@local.dev",
+      "id": "lucidtube@local.dev",
       "strict_min_version": "109.0"
     }
   },
@@ -33,7 +33,10 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*"
+        "*://www.youtube.com/*"
+      ],
+      "exclude_matches": [
+        "*://music.youtube.com/*"
       ],
       "js": [
         "content.js"

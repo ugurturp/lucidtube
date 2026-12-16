@@ -1,11 +1,14 @@
 (() => {
   "use strict";
 
+  if (window.location.hostname !== "www.youtube.com") return;
+
   const DEFAULTS = {
     hideShorts: true,
     hideHomeFeed: true,
     hideRecsComments: true,
     hideInVideoRecs: true,
+    hideNotifications: true,
     macosGlass: true,
   };
 
@@ -14,6 +17,7 @@
     hideHomeFeed: "ytf-hide-home",
     hideRecsComments: "ytf-hide-recs-comments",
     hideInVideoRecs: "ytf-hide-invideo-recs",
+    hideNotifications: "ytf-hide-notifications",
     macosGlass: "ytf-glass-theme",
   };
 
@@ -35,7 +39,8 @@
     { key: "hideHomeFeed", title: "Hide Home Feed", subtitle: "Algorithmic home page grid" },
     { key: "hideRecsComments", title: "Hide Recs & Comments", subtitle: "Right sidebar & comments" },
     { key: "hideInVideoRecs", title: "Hide In-Video Suggestions", subtitle: "Cards, end-screens & pause overlays" },
-    { key: "macosGlass", title: "macOS Glass Theme", subtitle: "Frosted glass chrome & cards" },
+    { key: "hideNotifications", title: "Hide Notifications", subtitle: "Notification bell & unread badge" },
+    { key: "macosGlass", title: "Liquid Glass Theme", subtitle: "Frosted glass chrome & cards" },
   ];
 
   const YOU_DEFAULTS = [
@@ -174,6 +179,7 @@
   }
 
   let isMasterEnabled = true;
+  let currentDisplayName = "";
   let currentSettings = { ...DEFAULTS };
   let lastHubSignature = "";
   let hiddenContainerSelector = "";
@@ -338,9 +344,32 @@
     }
   }
 
+  function getTimeOfDayGreeting() {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour <= 11) return "Good morning";
+    if (hour >= 12 && hour <= 17) return "Good afternoon";
+    if (hour >= 18 && hour <= 22) return "Good evening";
+    return "Good night";
+  }
+
+  function buildGreetingText() {
+    const greeting = getTimeOfDayGreeting();
+    const trimmed = currentDisplayName.trim();
+    return trimmed ? `${greeting}, ${trimmed}` : greeting;
+  }
+
+  function syncHubGreeting() {
+    const heading = document.getElementById("ytfHubGreeting");
+    if (!heading) return;
+    const nextText = buildGreetingText();
+    if (heading.textContent !== nextText) heading.textContent = nextText;
+  }
+
   function syncHubControlStates() {
     const hub = document.getElementById("lf-focus-dashboard");
     if (!hub) return;
+
+    syncHubGreeting();
 
     const inputs = hub.querySelectorAll("input[data-ytf-setting]");
     let activeCount = 0;
@@ -375,10 +404,12 @@
 
     const hub = createEl("section");
     hub.id = "lf-focus-dashboard";
-    hub.setAttribute("aria-label", "YT Focus Home Hub");
+    hub.setAttribute("aria-label", "LucidTube Focus Hub");
 
     const header = createEl("header", "ytf-hub-header");
-    header.appendChild(createEl("h1", "ytf-hub-title", "Focus Mode"));
+    const greetingEl = createEl("h1", "ytf-hub-title", buildGreetingText());
+    greetingEl.id = "ytfHubGreeting";
+    header.appendChild(greetingEl);
     header.appendChild(createEl("p", "ytf-hub-subtitle", "Quick library access and live focus controls."));
     hub.appendChild(header);
 
@@ -400,10 +431,10 @@
     youCard.appendChild(tilesWrap);
     grid.appendChild(youCard);
 
-    // Card 2: "YT Focus Controls" Card (two-way synced with chrome.storage.local)
+    // Card 2: "Focus Controls" Card (two-way synced with chrome.storage.local)
     const controlsCard = createEl("div", "ytf-hub-card ytf-hub-controls");
     const controlsHead = createEl("div", "ytf-hub-card-head");
-    controlsHead.appendChild(createEl("h2", "ytf-hub-card-title", "YT Focus Controls"));
+    controlsHead.appendChild(createEl("h2", "ytf-hub-card-title", "Focus Controls"));
     const statusPill = createEl("span", "ytf-hub-status");
     statusPill.id = "ytfHubStatusCount";
     controlsHead.appendChild(statusPill);
@@ -536,6 +567,10 @@
    * and automatic observer narrowing to #guide once YouTube's shell mounts.
    */
   function runUiSync() {
+    if (uiRafId !== null) {
+      cancelAnimationFrame(uiRafId);
+      uiRafId = null;
+    }
     if (!isMasterEnabled || !currentSettings.hideHomeFeed) {
       applySidebarSubscriptionsOnly();
       removeHomeFocusHub();
@@ -555,6 +590,8 @@
       observedGuideHost = guideHost;
       guideObserver = new MutationObserver(scheduleUiSync);
       guideObserver.observe(guideHost, { childList: true, subtree: true });
+    } else if (!guideHost && guideObserver) {
+      disconnectGuideObserver();
     }
 
     if (guideHost && (!onHome || homeMounted)) {
@@ -611,6 +648,10 @@
       if (shortsObserver) {
         shortsObserver.disconnect();
         shortsObserver = null;
+      }
+      if (shortsRafId !== null) {
+        cancelAnimationFrame(shortsRafId);
+        shortsRafId = null;
       }
       pendingShortsRoots.clear();
       return;
@@ -767,7 +808,6 @@
     }
   }
 
-  applyLfTheme(currentLfTheme, false);
   applySettings(currentSettings);
 
   if (document.readyState === "loading") {
@@ -782,35 +822,46 @@
     );
   }
 
-  chrome.storage.local.get({ ...DEFAULTS, enabled: true, lfTheme: DEFAULT_LF_THEME }, (stored) => {
-    if (chrome.runtime && chrome.runtime.lastError) return;
-    const normalizedTheme = VALID_LF_THEMES.has(stored.lfTheme) ? stored.lfTheme : DEFAULT_LF_THEME;
-    if (stored.lfTheme !== normalizedTheme) {
-      chrome.storage.local.set({ lfTheme: normalizedTheme });
-    }
-    let diff = false;
-    const nextEnabled = stored.enabled !== false;
-    if (isMasterEnabled !== nextEnabled) {
-      isMasterEnabled = nextEnabled;
-      diff = true;
-    }
-    for (let i = 0; i < SETTING_KEYS.length; i += 1) {
-      const key = SETTING_KEYS[i];
-      const val = stored[key] === undefined ? DEFAULTS[key] : Boolean(stored[key]);
-      if (currentSettings[key] !== val) {
-        currentSettings[key] = val;
+  chrome.storage.local.get(
+    { ...DEFAULTS, enabled: true, lfTheme: DEFAULT_LF_THEME, displayName: "" },
+    (stored) => {
+      if (chrome.runtime && chrome.runtime.lastError) return;
+      const normalizedTheme = VALID_LF_THEMES.has(stored.lfTheme) ? stored.lfTheme : DEFAULT_LF_THEME;
+      if (stored.lfTheme !== normalizedTheme) {
+        chrome.storage.local.set({ lfTheme: normalizedTheme });
+      }
+      currentDisplayName = typeof stored.displayName === "string" ? stored.displayName : "";
+      let diff = false;
+      const nextEnabled = stored.enabled !== false;
+      if (isMasterEnabled !== nextEnabled) {
+        isMasterEnabled = nextEnabled;
         diff = true;
       }
+      for (let i = 0; i < SETTING_KEYS.length; i += 1) {
+        const key = SETTING_KEYS[i];
+        const val = stored[key] === undefined ? DEFAULTS[key] : Boolean(stored[key]);
+        if (currentSettings[key] !== val) {
+          currentSettings[key] = val;
+          diff = true;
+        }
+      }
+      applyLfTheme(normalizedTheme, true);
+      syncHubGreeting();
+      if (diff) applySettings(currentSettings);
     }
-    applyLfTheme(normalizedTheme, true);
-    if (diff) applySettings(currentSettings);
-  });
+  );
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local" || !changes) return;
 
     if ("lfTheme" in changes && changes.lfTheme) {
       applyLfTheme(changes.lfTheme.newValue, true);
+    }
+
+    if ("displayName" in changes && changes.displayName) {
+      currentDisplayName =
+        typeof changes.displayName.newValue === "string" ? changes.displayName.newValue : "";
+      syncHubGreeting();
     }
 
     let changed = false;
@@ -837,7 +888,6 @@
   });
 
   function handleSpaNavigation() {
-    syncForcedDarkMode(isMasterEnabled && Boolean(currentSettings.macosGlass));
     applySettings(currentSettings);
   }
 
