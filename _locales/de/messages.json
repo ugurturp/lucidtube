@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass & Fokus für YouTube"
+  },
+  "extDescription": {
+    "message": "Ablenkungsfreie Fokus-Steuerung, 5 dunkle Liquid-Glass-Designs und ein aufgeräumtes YouTube-Dashboard."
+  },
+  "brandIconAlt": {
+    "message": "LucidTube-Symbol"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ von $TOTAL$ aktiv",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Pausiert"
+  },
+  "masterToggleTitle": {
+    "message": "LucidTube aktivieren oder pausieren"
+  },
+  "masterToggleAria": {
+    "message": "LucidTube aktivieren"
+  },
+  "controlsCardAria": {
+    "message": "Fokus-Steuerung"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Shorts ausblenden"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Regale, Seitenleiste und Feed-Karten"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Startseiten-Feed ausblenden"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Algorithmisches Startseiten-Raster"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Empfehlungen & Kommentare"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Rechte Seitenleiste & Kommentare"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Video-Einblendungen ausblenden"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Infokarten, Abspanne & Pause-Overlays"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Benachrichtigungen ausblenden"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Glocke & Ungelesen-Abzeichen"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Liquid-Glass-Design"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Milchglas-Oberfläche & Karten"
+  },
+  "glassTintTitle": {
+    "message": "Glas-Farbton"
+  },
+  "glassTintGroupAria": {
+    "message": "Liquid-Glass-Hintergrundfarbton"
+  },
+  "themeMidnight": {
+    "message": "Mitternacht"
+  },
+  "themeObsidian": {
+    "message": "Obsidian (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Graphit"
+  },
+  "themeEmerald": {
+    "message": "Smaragd"
+  },
+  "themeRuby": {
+    "message": "Rubin"
+  },
+  "tintNote": {
+    "message": "Dunkle Liquid-Glass-Presets — für hellen & dunklen Modus"
+  },
+  "greetingNameTitle": {
+    "message": "Begrüßungsname"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Name eingeben (optional)"
+  }
+}

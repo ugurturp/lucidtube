@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass y Enfoque para YouTube"
+  },
+  "extDescription": {
+    "message": "Controles de enfoque sin distracciones, 5 temas oscuros Liquid Glass y un panel de inicio limpio para YouTube."
+  },
+  "brandIconAlt": {
+    "message": "Icono de LucidTube"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ de $TOTAL$ activos",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "En pausa"
+  },
+  "masterToggleTitle": {
+    "message": "Activar o pausar LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Activar LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Controles de enfoque"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Ocultar Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Estantes, barra lateral y tarjetas"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Ocultar Feed de Inicio"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Cuadrícula algorítmica de inicio"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Ocultar Sugerencias y Comentarios"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Barra derecha y comentarios"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Ocultar Sugerencias en Video"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Tarjetas, pantallas finales y pausa"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Ocultar Notificaciones"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Campana e insignia sin leer"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Tema Liquid Glass"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Interfaz y tarjetas translúcidas"
+  },
+  "glassTintTitle": {
+    "message": "Tono de Cristal"
+  },
+  "glassTintGroupAria": {
+    "message": "Tono de fondo Liquid Glass"
+  },
+  "themeMidnight": {
+    "message": "Medianoche"
+  },
+  "themeObsidian": {
+    "message": "Obsidiana (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Grafito"
+  },
+  "themeEmerald": {
+    "message": "Esmeralda"
+  },
+  "themeRuby": {
+    "message": "Rubí"
+  },
+  "tintNote": {
+    "message": "Preajustes oscuros Liquid Glass — modo claro y oscuro"
+  },
+  "greetingNameTitle": {
+    "message": "Nombre de Saludo"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Tu nombre (opcional)"
+  }
+}

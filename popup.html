@@ -10,23 +10,23 @@
   <main class="popup-shell">
     <header class="popup-header">
       <div class="brand">
-        <img class="brand-icon" src="icons/icon48.png" alt="LucidTube icon" width="24" height="24">
+        <img class="brand-icon" src="icons/icon48.png" alt="LucidTube icon" data-i18n-alt="brandIconAlt" width="24" height="24">
         <span class="brand-title">LucidTube</span>
       </div>
       <div class="header-controls">
         <span class="status-pill" id="statusCount">6 of 6 active</span>
-        <label class="switch switch--compact" title="Enable or pause LucidTube">
-          <input type="checkbox" role="switch" id="toggleMasterEnabled" aria-label="Enable LucidTube" checked>
+        <label class="switch switch--compact" title="Enable or pause LucidTube" data-i18n-title="masterToggleTitle">
+          <input type="checkbox" role="switch" id="toggleMasterEnabled" aria-label="Enable LucidTube" data-i18n-aria-label="masterToggleAria" checked>
           <span class="switch-track" aria-hidden="true"></span>
         </label>
       </div>
     </header>
 
-    <section class="glass-card" id="controlsCard" role="list" aria-label="Focus controls">
+    <section class="glass-card" id="controlsCard" role="list" aria-label="Focus controls" data-i18n-aria-label="controlsCardAria">
       <label class="toggle-row" role="listitem" for="toggleHideShorts">
         <span class="toggle-copy">
-          <span class="toggle-title">Hide Shorts</span>
-          <span class="toggle-subtitle">Shelves, sidebar tab &amp; feed cards</span>
+          <span class="toggle-title" data-i18n="toggleHideShortsTitle">Hide Shorts</span>
+          <span class="toggle-subtitle" data-i18n="toggleHideShortsSubtitle">Shelves, sidebar tab &amp; feed cards</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideShorts" data-setting="hideShorts" checked>
@@ -36,8 +36,8 @@
 
       <label class="toggle-row" role="listitem" for="toggleHideHomeFeed">
         <span class="toggle-copy">
-          <span class="toggle-title">Hide Home Feed</span>
-          <span class="toggle-subtitle">Algorithmic home page grid</span>
+          <span class="toggle-title" data-i18n="toggleHideHomeFeedTitle">Hide Home Feed</span>
+          <span class="toggle-subtitle" data-i18n="toggleHideHomeFeedSubtitle">Algorithmic home page grid</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideHomeFeed" data-setting="hideHomeFeed" checked>
@@ -47,8 +47,8 @@
 
       <label class="toggle-row" role="listitem" for="toggleHideRecsComments">
         <span class="toggle-copy">
-          <span class="toggle-title">Hide Recs &amp; Comments</span>
-          <span class="toggle-subtitle">Right sidebar &amp; comments</span>
+          <span class="toggle-title" data-i18n="toggleHideRecsCommentsTitle">Hide Recs &amp; Comments</span>
+          <span class="toggle-subtitle" data-i18n="toggleHideRecsCommentsSubtitle">Right sidebar &amp; comments</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideRecsComments" data-setting="hideRecsComments" checked>
@@ -58,8 +58,8 @@
 
       <label class="toggle-row" role="listitem" for="toggleHideInVideoRecs">
         <span class="toggle-copy">
-          <span class="toggle-title">Hide In-Video Suggestions</span>
-          <span class="toggle-subtitle">Cards, end-screens &amp; pause overlays</span>
+          <span class="toggle-title" data-i18n="toggleHideInVideoRecsTitle">Hide In-Video Suggestions</span>
+          <span class="toggle-subtitle" data-i18n="toggleHideInVideoRecsSubtitle">Cards, end-screens &amp; pause overlays</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideInVideoRecs" data-setting="hideInVideoRecs" checked>
@@ -69,8 +69,8 @@
 
       <label class="toggle-row" role="listitem" for="toggleHideNotifications">
         <span class="toggle-copy">
-          <span class="toggle-title">Hide Notifications</span>
-          <span class="toggle-subtitle">Notification bell &amp; unread badge</span>
+          <span class="toggle-title" data-i18n="toggleHideNotificationsTitle">Hide Notifications</span>
+          <span class="toggle-subtitle" data-i18n="toggleHideNotificationsSubtitle">Notification bell &amp; unread badge</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleHideNotifications" data-setting="hideNotifications" checked>
@@ -80,8 +80,8 @@
 
       <label class="toggle-row" role="listitem" for="toggleMacosGlass">
         <span class="toggle-copy">
-          <span class="toggle-title">Liquid Glass Theme</span>
-          <span class="toggle-subtitle">Frosted glass chrome &amp; cards</span>
+          <span class="toggle-title" data-i18n="toggleLiquidGlassTitle">Liquid Glass Theme</span>
+          <span class="toggle-subtitle" data-i18n="toggleLiquidGlassSubtitle">Frosted glass chrome &amp; cards</span>
         </span>
         <span class="switch">
           <input type="checkbox" role="switch" id="toggleMacosGlass" data-setting="macosGlass" checked>
@@ -89,28 +89,29 @@
         </span>
       </label>
 
-      <div class="tint-row" role="listitem" aria-label="Glass Tint">
+      <div class="tint-row" role="listitem" aria-label="Glass Tint" data-i18n-aria-label="glassTintTitle">
         <div class="tint-header">
-          <span class="toggle-title">Glass Tint</span>
+          <span class="toggle-title" data-i18n="glassTintTitle">Glass Tint</span>
           <span class="toggle-subtitle" id="tintLabel">Midnight</span>
         </div>
-        <div class="tint-swatches" role="radiogroup" aria-label="Liquid Glass background tint">
-          <button type="button" class="tint-swatch is-active" role="radio" aria-checked="true" data-theme="midnight" title="Midnight" aria-label="Midnight"></button>
-          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="obsidian" title="Obsidian (OLED)" aria-label="Obsidian"></button>
-          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="graphite" title="Graphite" aria-label="Graphite"></button>
-          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="emerald" title="Emerald" aria-label="Emerald"></button>
-          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="ruby" title="Ruby" aria-label="Ruby"></button>
+        <div class="tint-swatches" role="radiogroup" aria-label="Liquid Glass background tint" data-i18n-aria-label="glassTintGroupAria">
+          <button type="button" class="tint-swatch is-active" role="radio" aria-checked="true" data-theme="midnight" title="Midnight" aria-label="Midnight" data-i18n-title="themeMidnight" data-i18n-aria-label="themeMidnight"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="obsidian" title="Obsidian (OLED)" aria-label="Obsidian (OLED)" data-i18n-title="themeObsidian" data-i18n-aria-label="themeObsidian"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="graphite" title="Graphite" aria-label="Graphite" data-i18n-title="themeGraphite" data-i18n-aria-label="themeGraphite"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="emerald" title="Emerald" aria-label="Emerald" data-i18n-title="themeEmerald" data-i18n-aria-label="themeEmerald"></button>
+          <button type="button" class="tint-swatch" role="radio" aria-checked="false" data-theme="ruby" title="Ruby" aria-label="Ruby" data-i18n-title="themeRuby" data-i18n-aria-label="themeRuby"></button>
         </div>
-        <span class="tint-note">Dark Liquid Glass presets — works in Light &amp; Dark modes</span>
+        <span class="tint-note" data-i18n="tintNote">Dark Liquid Glass presets — works in Light &amp; Dark modes</span>
       </div>
 
       <label class="name-row" role="listitem" for="inputDisplayName">
-        <span class="toggle-title">Greeting Name</span>
+        <span class="toggle-title" data-i18n="greetingNameTitle">Greeting Name</span>
         <input
           type="text"
           id="inputDisplayName"
           class="name-input"
           placeholder="Enter your name (optional)"
+          data-i18n-placeholder="greetingNamePlaceholder"
           maxlength="24"
           autocomplete="off"
           spellcheck="false"

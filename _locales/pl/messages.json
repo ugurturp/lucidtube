@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass i Skupienie dla YouTube"
+  },
+  "extDescription": {
+    "message": "Kontrolki skupienia bez rozpraszaczy, 5 ciemnych motywów Liquid Glass i przejrzysty ekran główny dla YouTube."
+  },
+  "brandIconAlt": {
+    "message": "Ikona LucidTube"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ z $TOTAL$ aktywnych",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Wstrzymano"
+  },
+  "masterToggleTitle": {
+    "message": "Włącz lub wstrzymaj LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Włącz LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Kontrolki skupienia"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Ukryj Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Półki, pasek boczny i karty"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Ukryj Stronę Główną"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Algorytmiczna siatka główna"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Ukryj Polecane i Komentarze"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Prawy panel i komentarze"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Ukryj Sugestie w Wideo"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Karty, ekrany końcowe i pauza"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Ukryj Powiadomienia"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Dzwonek i plakietka nieprzeczytanych"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Motyw Liquid Glass"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Matowe szkło interfejsu i kart"
+  },
+  "glassTintTitle": {
+    "message": "Odcień Szkła"
+  },
+  "glassTintGroupAria": {
+    "message": "Odcień tła Liquid Glass"
+  },
+  "themeMidnight": {
+    "message": "Północ"
+  },
+  "themeObsidian": {
+    "message": "Obsydian (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Grafit"
+  },
+  "themeEmerald": {
+    "message": "Szmaragd"
+  },
+  "themeRuby": {
+    "message": "Rubin"
+  },
+  "tintNote": {
+    "message": "Ciemne presety Liquid Glass — tryb jasny i ciemny"
+  },
+  "greetingNameTitle": {
+    "message": "Imię Powitania"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Wpisz imię (opcjonalnie)"
+  }
+}

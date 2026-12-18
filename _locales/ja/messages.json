@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — YouTube向け Liquid Glass & フォーカス"
+  },
+  "extDescription": {
+    "message": "集中を妨げないフォーカス設定、5種類のダーク Liquid Glass テーマ、すっきりとした YouTube ホーム画面。"
+  },
+  "brandIconAlt": {
+    "message": "LucidTube アイコン"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ / $TOTAL$ 有効",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "一時停止"
+  },
+  "masterToggleTitle": {
+    "message": "LucidTube を有効化または一時停止"
+  },
+  "masterToggleAria": {
+    "message": "LucidTube を有効化"
+  },
+  "controlsCardAria": {
+    "message": "フォーカスコントロール"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Shorts を非表示"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "シェルフ、サイドバー、カード"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "ホームフィードを非表示"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "ホームのおすすめグリッド"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "関連動画とコメントを非表示"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "右サイドバーとコメント欄"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "動画内の提案を非表示"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "カード、終了画面、一時停止画面"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "通知を非表示"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "通知ベルと未読バッジ"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Liquid Glass テーマ"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "すりガラス風 UI とカード"
+  },
+  "glassTintTitle": {
+    "message": "ガラスの色調"
+  },
+  "glassTintGroupAria": {
+    "message": "Liquid Glass 背景の色調"
+  },
+  "themeMidnight": {
+    "message": "ミッドナイト"
+  },
+  "themeObsidian": {
+    "message": "オブシディアン (OLED)"
+  },
+  "themeGraphite": {
+    "message": "グラファイト"
+  },
+  "themeEmerald": {
+    "message": "エメラルド"
+  },
+  "themeRuby": {
+    "message": "ルビー"
+  },
+  "tintNote": {
+    "message": "ダーク Liquid Glass プリセット — ライト/ダーク両対応"
+  },
+  "greetingNameTitle": {
+    "message": "挨拶の名前"
+  },
+  "greetingNamePlaceholder": {
+    "message": "名前を入力（任意）"
+  }
+}

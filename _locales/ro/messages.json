@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass și Focus pentru YouTube"
+  },
+  "extDescription": {
+    "message": "Controale de concentrare fără distrageri, 5 teme întunecate Liquid Glass și o pagină principală curată pentru YouTube."
+  },
+  "brandIconAlt": {
+    "message": "Pictograma LucidTube"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ din $TOTAL$ active",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Întrerupt"
+  },
+  "masterToggleTitle": {
+    "message": "Activează sau întrerupe LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Activează LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Controale de concentrare"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Ascunde Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Rafturi, bară laterală și carduri"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Ascunde Fluxul Principal"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Grila algoritmică de pornire"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Ascunde Recomandări și Comentarii"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Bara dreaptă și comentariile"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Ascunde Sugestiile din Video"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Carduri, ecrane finale și pauză"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Ascunde Notificările"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Clopoțel și insignă necitite"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Temă Liquid Glass"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Interfață și carduri din sticlă mată"
+  },
+  "glassTintTitle": {
+    "message": "Nuanță Sticlă"
+  },
+  "glassTintGroupAria": {
+    "message": "Nuanță de fundal Liquid Glass"
+  },
+  "themeMidnight": {
+    "message": "Miezul nopții"
+  },
+  "themeObsidian": {
+    "message": "Obsidian (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Grafit"
+  },
+  "themeEmerald": {
+    "message": "Smarald"
+  },
+  "themeRuby": {
+    "message": "Rubin"
+  },
+  "tintNote": {
+    "message": "Presetări întunecate Liquid Glass — mod luminos și întunecat"
+  },
+  "greetingNameTitle": {
+    "message": "Nume de Salut"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Introdu numele (opțional)"
+  }
+}

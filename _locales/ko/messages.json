@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — YouTube용 Liquid Glass 및 집중 모드"
+  },
+  "extDescription": {
+    "message": "방해 요소 없는 집중 제어, 5가지 다크 Liquid Glass 테마, 깔끔한 YouTube 홈 대시보드."
+  },
+  "brandIconAlt": {
+    "message": "LucidTube 아이콘"
+  },
+  "statusActiveCount": {
+    "message": "$TOTAL$개 중 $ACTIVE$개 활성",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "일시 중지됨"
+  },
+  "masterToggleTitle": {
+    "message": "LucidTube 켜기 또는 일시 중지"
+  },
+  "masterToggleAria": {
+    "message": "LucidTube 켜기"
+  },
+  "controlsCardAria": {
+    "message": "집중 제어"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Shorts 숨기기"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "선반, 사이드바 탭 및 카드"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "홈 피드 숨기기"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "알고리즘 홈 화면 그리드"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "추천 및 댓글 숨기기"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "오른쪽 사이드바 및 댓글"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "동영상 내 추천 숨기기"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "카드, 최종 화면 및 일시중지"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "알림 숨기기"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "알림 벨 및 읽지 않음 배지"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Liquid Glass 테마"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "반투명 유리 UI 및 카드"
+  },
+  "glassTintTitle": {
+    "message": "유리 색조"
+  },
+  "glassTintGroupAria": {
+    "message": "Liquid Glass 배경 색조"
+  },
+  "themeMidnight": {
+    "message": "미드나잇"
+  },
+  "themeObsidian": {
+    "message": "옵시디언 (OLED)"
+  },
+  "themeGraphite": {
+    "message": "그래파이트"
+  },
+  "themeEmerald": {
+    "message": "에메랄드"
+  },
+  "themeRuby": {
+    "message": "루비"
+  },
+  "tintNote": {
+    "message": "다크 Liquid Glass 프리셋 — 라이트/다크 모드 지원"
+  },
+  "greetingNameTitle": {
+    "message": "인사말 이름"
+  },
+  "greetingNamePlaceholder": {
+    "message": "이름 입력 (선택 사항)"
+  }
+}

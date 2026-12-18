@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "LucidTube — Liquid Glass & Focus for YouTube",
+  "name": "__MSG_extName__",
   "short_name": "LucidTube",
-  "version": "1.0.0",
-  "description": "Distraction-free focus controls, 5 dark Liquid Glass themes, and a clean home dashboard for YouTube.",
+  "version": "1.0.1",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": [
     "storage"
   ],

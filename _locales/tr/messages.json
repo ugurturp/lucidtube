@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — YouTube için Liquid Glass ve Odak"
+  },
+  "extDescription": {
+    "message": "Dikkat dağıtmayan odak kontrolleri, 5 koyu Liquid Glass teması ve YouTube için sade bir ana pano."
+  },
+  "brandIconAlt": {
+    "message": "LucidTube simgesi"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$/$TOTAL$ etkin",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Duraklatıldı"
+  },
+  "masterToggleTitle": {
+    "message": "LucidTube'u etkinleştir veya duraklat"
+  },
+  "masterToggleAria": {
+    "message": "LucidTube'u etkinleştir"
+  },
+  "controlsCardAria": {
+    "message": "Odak kontrolleri"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Shorts'u Gizle"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Raflar, kenar çubuğu ve akış kartları"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Ana Sayfa Akışını Gizle"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Algoritmik ana sayfa ızgarası"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Önerileri ve Yorumları Gizle"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Sağ kenar çubuğu ve yorumlar"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Video İçi Önerileri Gizle"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Kartlar, bitiş ekranları ve duraklatma"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Bildirimleri Gizle"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Bildirim zili ve okunmamış rozeti"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Liquid Glass Teması"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Buzlu cam arayüz ve kartlar"
+  },
+  "glassTintTitle": {
+    "message": "Cam Tonu"
+  },
+  "glassTintGroupAria": {
+    "message": "Liquid Glass arka plan tonu"
+  },
+  "themeMidnight": {
+    "message": "Gece Yarısı"
+  },
+  "themeObsidian": {
+    "message": "Obsidyen (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Grafit"
+  },
+  "themeEmerald": {
+    "message": "Zümrüt"
+  },
+  "themeRuby": {
+    "message": "Yakut"
+  },
+  "tintNote": {
+    "message": "Koyu Liquid Glass önayarları — Açık ve Koyu modda çalışır"
+  },
+  "greetingNameTitle": {
+    "message": "Karşılama Adı"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Adınızı girin (isteğe bağlı)"
+  }
+}

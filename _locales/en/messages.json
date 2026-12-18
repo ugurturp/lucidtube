@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass & Focus for YouTube"
+  },
+  "extDescription": {
+    "message": "Distraction-free focus controls, 5 dark Liquid Glass themes, and a clean home dashboard for YouTube."
+  },
+  "brandIconAlt": {
+    "message": "LucidTube icon"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ of $TOTAL$ active",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Paused"
+  },
+  "masterToggleTitle": {
+    "message": "Enable or pause LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Enable LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Focus controls"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Hide Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Shelves, sidebar tab & feed cards"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Hide Home Feed"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Algorithmic home page grid"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Hide Recs & Comments"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Right sidebar & comments"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Hide In-Video Suggestions"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Cards, end-screens & pause overlays"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Hide Notifications"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Notification bell & unread badge"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Liquid Glass Theme"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Frosted glass chrome & cards"
+  },
+  "glassTintTitle": {
+    "message": "Glass Tint"
+  },
+  "glassTintGroupAria": {
+    "message": "Liquid Glass background tint"
+  },
+  "themeMidnight": {
+    "message": "Midnight"
+  },
+  "themeObsidian": {
+    "message": "Obsidian (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Graphite"
+  },
+  "themeEmerald": {
+    "message": "Emerald"
+  },
+  "themeRuby": {
+    "message": "Ruby"
+  },
+  "tintNote": {
+    "message": "Dark Liquid Glass presets — works in Light & Dark modes"
+  },
+  "greetingNameTitle": {
+    "message": "Greeting Name"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Enter your name (optional)"
+  }
+}

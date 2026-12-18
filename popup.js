@@ -11,19 +11,95 @@
   };
 
   const DEFAULT_LF_THEME = "midnight";
-  const THEME_LABELS = {
-    midnight: "Midnight",
-    obsidian: "Obsidian (OLED)",
-    graphite: "Graphite",
-    emerald: "Emerald",
-    ruby: "Ruby",
+  const THEME_LABEL_KEYS = {
+    midnight: "themeMidnight",
+    obsidian: "themeObsidian",
+    graphite: "themeGraphite",
+    emerald: "themeEmerald",
+    ruby: "themeRuby",
   };
 
+  const FALLBACK_MESSAGES = {
+    brandIconAlt: "LucidTube icon",
+    statusActiveCount: "$1 of $2 active",
+    statusPaused: "Paused",
+    masterToggleTitle: "Enable or pause LucidTube",
+    masterToggleAria: "Enable LucidTube",
+    controlsCardAria: "Focus controls",
+    toggleHideShortsTitle: "Hide Shorts",
+    toggleHideShortsSubtitle: "Shelves, sidebar tab & feed cards",
+    toggleHideHomeFeedTitle: "Hide Home Feed",
+    toggleHideHomeFeedSubtitle: "Algorithmic home page grid",
+    toggleHideRecsCommentsTitle: "Hide Recs & Comments",
+    toggleHideRecsCommentsSubtitle: "Right sidebar & comments",
+    toggleHideInVideoRecsTitle: "Hide In-Video Suggestions",
+    toggleHideInVideoRecsSubtitle: "Cards, end-screens & pause overlays",
+    toggleHideNotificationsTitle: "Hide Notifications",
+    toggleHideNotificationsSubtitle: "Notification bell & unread badge",
+    toggleLiquidGlassTitle: "Liquid Glass Theme",
+    toggleLiquidGlassSubtitle: "Frosted glass chrome & cards",
+    glassTintTitle: "Glass Tint",
+    glassTintGroupAria: "Liquid Glass background tint",
+    themeMidnight: "Midnight",
+    themeObsidian: "Obsidian (OLED)",
+    themeGraphite: "Graphite",
+    themeEmerald: "Emerald",
+    themeRuby: "Ruby",
+    tintNote: "Dark Liquid Glass presets — works in Light & Dark modes",
+    greetingNameTitle: "Greeting Name",
+    greetingNamePlaceholder: "Enter your name (optional)",
+  };
+
+  function getMessage(key, substitutions) {
+    if (typeof chrome !== "undefined" && chrome.i18n && typeof chrome.i18n.getMessage === "function") {
+      const msg = chrome.i18n.getMessage(key, substitutions);
+      if (msg) return msg;
+    }
+    let fallback = Object.prototype.hasOwnProperty.call(FALLBACK_MESSAGES, key) ? FALLBACK_MESSAGES[key] : "";
+    if (fallback && Array.isArray(substitutions)) {
+      for (let i = 0; i < substitutions.length; i += 1) {
+        fallback = fallback.replace(`$${i + 1}`, String(substitutions[i]));
+      }
+    }
+    return fallback;
+  }
+
+  function hydrateI18n() {
+    if (typeof chrome !== "undefined" && chrome.i18n && typeof chrome.i18n.getUILanguage === "function") {
+      const uiLang = chrome.i18n.getUILanguage();
+      if (uiLang) document.documentElement.lang = uiLang;
+    }
+
+    const textEls = document.querySelectorAll("[data-i18n]");
+    for (let i = 0; i < textEls.length; i += 1) {
+      const msg = getMessage(textEls[i].dataset.i18n);
+      if (msg) textEls[i].textContent = msg;
+    }
+
+    const attrMappings = [
+      ["data-i18n-title", "title"],
+      ["data-i18n-aria-label", "aria-label"],
+      ["data-i18n-placeholder", "placeholder"],
+      ["data-i18n-alt", "alt"],
+    ];
+
+    for (let m = 0; m < attrMappings.length; m += 1) {
+      const [dataAttr, targetAttr] = attrMappings[m];
+      const els = document.querySelectorAll(`[${dataAttr}]`);
+      for (let i = 0; i < els.length; i += 1) {
+        const key = els[i].getAttribute(dataAttr);
+        const msg = getMessage(key);
+        if (msg) els[i].setAttribute(targetAttr, msg);
+      }
+    }
+  }
+
   function normalizeLfTheme(theme) {
-    return Object.prototype.hasOwnProperty.call(THEME_LABELS, theme) ? theme : DEFAULT_LF_THEME;
+    return Object.prototype.hasOwnProperty.call(THEME_LABEL_KEYS, theme) ? theme : DEFAULT_LF_THEME;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    hydrateI18n();
     const checkboxes = Array.from(document.querySelectorAll("input[data-setting]"));
     const swatches = Array.from(document.querySelectorAll(".tint-swatch[data-theme]"));
     const masterToggle = document.getElementById("toggleMasterEnabled");
@@ -37,14 +113,14 @@
     function updateStatusCount() {
       if (!statusCountEl) return;
       if (!masterEnabled) {
-        statusCountEl.textContent = "Paused";
+        statusCountEl.textContent = getMessage("statusPaused");
         return;
       }
       let active = 0;
       for (let i = 0; i < checkboxes.length; i += 1) {
         if (checkboxes[i].checked) active += 1;
       }
-      statusCountEl.textContent = `${active} of ${checkboxes.length} active`;
+      statusCountEl.textContent = getMessage("statusActiveCount", [String(active), String(checkboxes.length)]);
     }
 
     function renderMaster(enabled) {
@@ -80,7 +156,7 @@
         btn.setAttribute("aria-checked", isActive ? "true" : "false");
       }
       if (tintLabelEl) {
-        tintLabelEl.textContent = THEME_LABELS[normalized];
+        tintLabelEl.textContent = getMessage(THEME_LABEL_KEYS[normalized]);
       }
     }
 

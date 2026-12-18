@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass и Фокус для YouTube"
+  },
+  "extDescription": {
+    "message": "Режим фокуса без отвлечений, 5 тёмных тем Liquid Glass и чистая главная панель для YouTube."
+  },
+  "brandIconAlt": {
+    "message": "Значок LucidTube"
+  },
+  "statusActiveCount": {
+    "message": "Активно: $ACTIVE$ из $TOTAL$",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Пауза"
+  },
+  "masterToggleTitle": {
+    "message": "Включить или приостановить LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Включить LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Настройки фокуса"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Скрыть Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Полки, вкладка и карточки"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Скрыть главную ленту"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Алгоритмическая сетка главной"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Скрыть рек. и комментарии"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Правая панель и комментарии"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Скрыть подсказки в видео"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Карточки, заставки и пауза"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Скрыть уведомления"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Колокольчик и счётчик"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Тема Liquid Glass"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Матовое стекло и карточки"
+  },
+  "glassTintTitle": {
+    "message": "Оттенок стекла"
+  },
+  "glassTintGroupAria": {
+    "message": "Оттенок фона Liquid Glass"
+  },
+  "themeMidnight": {
+    "message": "Полночь"
+  },
+  "themeObsidian": {
+    "message": "Обсидиан (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Графит"
+  },
+  "themeEmerald": {
+    "message": "Изумруд"
+  },
+  "themeRuby": {
+    "message": "Рубин"
+  },
+  "tintNote": {
+    "message": "Тёмные пресеты Liquid Glass — для светлой и тёмной тем"
+  },
+  "greetingNameTitle": {
+    "message": "Имя приветствия"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Введите имя (необязательно)"
+  }
+}

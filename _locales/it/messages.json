@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "LucidTube — Liquid Glass e Focus per YouTube"
+  },
+  "extDescription": {
+    "message": "Controlli focus senza distrazioni, 5 temi scuri Liquid Glass e una dashboard iniziale pulita per YouTube."
+  },
+  "brandIconAlt": {
+    "message": "Icona LucidTube"
+  },
+  "statusActiveCount": {
+    "message": "$ACTIVE$ su $TOTAL$ attivi",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "In pausa"
+  },
+  "masterToggleTitle": {
+    "message": "Attiva o metti in pausa LucidTube"
+  },
+  "masterToggleAria": {
+    "message": "Attiva LucidTube"
+  },
+  "controlsCardAria": {
+    "message": "Controlli focus"
+  },
+  "toggleHideShortsTitle": {
+    "message": "Nascondi Shorts"
+  },
+  "toggleHideShortsSubtitle": {
+    "message": "Scaffali, barra laterale e schede"
+  },
+  "toggleHideHomeFeedTitle": {
+    "message": "Nascondi Feed Home"
+  },
+  "toggleHideHomeFeedSubtitle": {
+    "message": "Griglia algoritmica della home"
+  },
+  "toggleHideRecsCommentsTitle": {
+    "message": "Nascondi Consigli e Commenti"
+  },
+  "toggleHideRecsCommentsSubtitle": {
+    "message": "Barra destra e commenti"
+  },
+  "toggleHideInVideoRecsTitle": {
+    "message": "Nascondi Suggerimenti Video"
+  },
+  "toggleHideInVideoRecsSubtitle": {
+    "message": "Schede, schermate finali e pausa"
+  },
+  "toggleHideNotificationsTitle": {
+    "message": "Nascondi Notifiche"
+  },
+  "toggleHideNotificationsSubtitle": {
+    "message": "Campanella e badge non letti"
+  },
+  "toggleLiquidGlassTitle": {
+    "message": "Tema Liquid Glass"
+  },
+  "toggleLiquidGlassSubtitle": {
+    "message": "Interfaccia e schede in vetro satinato"
+  },
+  "glassTintTitle": {
+    "message": "Tinta Vetro"
+  },
+  "glassTintGroupAria": {
+    "message": "Tinta di sfondo Liquid Glass"
+  },
+  "themeMidnight": {
+    "message": "Mezzanotte"
+  },
+  "themeObsidian": {
+    "message": "Ossidiana (OLED)"
+  },
+  "themeGraphite": {
+    "message": "Grafite"
+  },
+  "themeEmerald": {
+    "message": "Smeraldo"
+  },
+  "themeRuby": {
+    "message": "Rubino"
+  },
+  "tintNote": {
+    "message": "Preset scuri Liquid Glass — modalità chiara e scura"
+  },
+  "greetingNameTitle": {
+    "message": "Nome di Saluto"
+  },
+  "greetingNamePlaceholder": {
+    "message": "Inserisci il tuo nome (opzionale)"
+  }
+}
